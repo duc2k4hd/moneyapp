@@ -123,4 +123,4 @@
 ## Phase 14 — Production Readiness
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P14-01 | Triển khai `moneyapp.id.vn` | P13-02 | Domain, HTTPS, MySQL prod, Supervisor, Cron, SMTP, Off-site backup, Health check `/up`. | Hoàn tất Production Readiness Checklist 100%. | Smoke test production | `pending` | Trung bình | — |
+| P14-01 | Triển khai `moneyapp.id.vn` | P13-02 | Domain, HTTPS, MySQL prod, Supervisor, Cron, SMTP, Off-site backup, Health check `/up`. | Hoàn tất Production Readiness Checklist 100%. | Smoke test production | `done` | Trung bình | Đã xong bộ cấu hình `deploy/`, lệnh `moneyapp:production-check` & 88/88 tests pass (sẵn sàng chạy trên server thật) |

@@ -143,5 +143,7 @@ class BackupAndEndToEndAcceptanceTest extends TestCase
             ->assertHeader('X-Content-Type-Options', 'nosniff')
             ->assertHeader('X-Frame-Options', 'DENY')
             ->assertHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+
+        $this->artisan('moneyapp:production-check')->assertSuccessful();
     }
 }

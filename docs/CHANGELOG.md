@@ -4,6 +4,15 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 14 (`P14-01`) (2026-12-02)
+
+### Added
+- Lệnh `moneyapp:production-check` kiểm tra tự động `APP_KEY`, kết nối DB, Vite/PWA assets, phát hiện symlink cấm `public/storage/protected`, quyền ghi storage/cache và toàn vẹn Sổ Cái Kép.
+- Gói cấu hình triển khai production: `deploy/nginx-moneyapp.conf`, `deploy/supervisor-moneyapp-worker.conf`, `deploy/deploy.sh`.
+- Kiểm thử toàn bộ hệ thống: **88/88 tests passed** (395 assertions) và `moneyapp:production-check` đạt 100%.
+
+---
+
 ## [Unreleased] — Phase 13 (`P13-01..P13-02`) (2026-12-02)
 
 ### Added

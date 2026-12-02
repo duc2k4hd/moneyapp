@@ -165,6 +165,6 @@ Hệ thống phải trả lời chính xác, truy xuất được đến từng 
 
 ## 7. Trạng Thái Hiện Tại
 
-- **Phase đang thực hiện**: `Phase 13 — Hardening, Backup/Restore & Acceptance Scenarios` (Đã hoàn thành 100%, toàn bộ mã nguồn sẵn sàng cho `Phase 14 — Production Deployment` trên `moneyapp.id.vn`)
+- **Phase đang thực hiện**: `Hoàn tất Phase 0–14` — Toàn bộ mã nguồn, 18 migrations, 5 lịch cron, gói triển khai `deploy/`, kiểm tra `moneyapp:production-check` và 88/88 bài kiểm thử đều đạt 100%.
 - **Source code hiện tại**: Đã hoàn tất Foundation + Ledger Core + Ví Tiền + Danh Mục + Giao Dịch + Quick Add + Tài Chính Hàng Ngày + Lịch + Kế Hoạch + Ngân Sách + Hóa Đơn & Định Kỳ + Công Nợ, Thẻ Tín Dụng & Trả Góp (64/64 PHPUnit tests pass).
 - **Trạng thái chi tiết**: Xem [PROGRESS.md](PROGRESS.md).

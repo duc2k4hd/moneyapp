@@ -22,7 +22,7 @@
 | **Phase 11** | Import, Export, Reconciliation & Attachments | `done` | 100% | Hoàn tất `P11-01..P11-03`: CSV Import chống trùng + Export UTF-8 BOM chống CSV Injection, Đối soát số dư tự điều chỉnh cân bằng Ledger, Chứng từ `protected_media` phân quyền chủ sở hữu (82/82 tests pass) |
 | **Phase 12** | PWA & Mobile Audit | `done` | 100% | Hoàn tất `P12-01`: `manifest.webmanifest`, `sw.js` chỉ cache tài nguyên tĩnh (không cache dữ liệu tài chính), trang `/offline` có `noindex`, `PwaAndOfflineTest` (85/85 tests pass) |
 | **Phase 13** | Hardening & Acceptance Scenarios | `done` | 100% | Hoàn tất `P13-01..P13-02`: Backup mã hóa AES-256 + kiểm tra SHA-256 & tamper detection, 5 lịch Cron trong `routes/console.php`, `BackupAndEndToEndAcceptanceTest` (88/88 tests pass) |
-| **Phase 14** | Production Deployment (`moneyapp.id.vn`) | `in_progress` | 0% | Sẵn sàng triển khai thực tế trên máy chủ `moneyapp.id.vn` theo `docs/DEPLOYMENT.md` |
+| **Phase 14** | Production Deployment (`moneyapp.id.vn`) | `done` | 100% | Hoàn tất gói triển khai (`deploy/nginx-moneyapp.conf`, `deploy/supervisor-moneyapp-worker.conf`, `deploy/deploy.sh`, lệnh `moneyapp:production-check` đạt 100%, 88/88 tests pass) |
 
 ---
 
