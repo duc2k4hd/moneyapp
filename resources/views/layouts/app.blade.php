@@ -56,10 +56,18 @@
                         <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
                         <span x-show="sidebarOpen" class="truncate">Tổng Quan</span>
                     </a>
+                    <a href="{{ route('accounts.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('accounts.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Ví Tiền</span>
+                    </a>
                 </div>
 
                 <div>
                     <p x-show="sidebarOpen" class="px-2 mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Hệ Thống</p>
+                    <a href="{{ route('ledger.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('ledger.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="book-open-check" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Sổ Cái Kép</span>
+                    </a>
                     <a href="{{ route('settings.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('settings.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
                         <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
                         <span x-show="sidebarOpen" class="truncate">Cài Đặt</span>
@@ -167,6 +175,14 @@
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
+            <a href="{{ route('accounts.index') }}" class="flex items-center gap-3 px-3 py-3 rounded-[6px] text-[14px] text-[#0F172A] hover:bg-[#F8FAFC]">
+                <i data-lucide="wallet" class="w-5 h-5 text-[#64748B]"></i>
+                <span>Ví Tiền &amp; Tài Khoản</span>
+            </a>
+            <a href="{{ route('ledger.index') }}" class="flex items-center gap-3 px-3 py-3 rounded-[6px] text-[14px] text-[#0F172A] hover:bg-[#F8FAFC]">
+                <i data-lucide="book-open-check" class="w-5 h-5 text-[#64748B]"></i>
+                <span>Sổ Cái Kép</span>
+            </a>
             <a href="{{ route('settings.index') }}" class="flex items-center gap-3 px-3 py-3 rounded-[6px] text-[14px] text-[#0F172A] hover:bg-[#F8FAFC]">
                 <i data-lucide="settings" class="w-5 h-5 text-[#64748B]"></i>
                 <span>Cài Đặt Hệ Thống</span>

@@ -165,6 +165,6 @@ Hệ thống phải trả lời chính xác, truy xuất được đến từng 
 
 ## 7. Trạng Thái Hiện Tại
 
-- **Phase đang thực hiện**: `Phase 1 — Foundation` (Đã hoàn thành 100%, chuẩn bị chuyển sang `Phase 2 — Financial Core`)
-- **Source code hiện tại**: Laravel `13.45.0` + Livewire `4.4.10` + Tailwind v4 + Lucide + Chart.js (self-hosted tại `public/assets/build/`), Auth/2FA TOTP/App PIN, `user_settings`, `audit_logs`, Application Shell Desktop & Mobile. Đã chạy migrations trên MySQL `moneyapp`.
+- **Phase đang thực hiện**: `Phase 2 — Financial Core` (Đã hoàn thành 100%, chuẩn bị chuyển sang `Phase 3 — Transaction Management`)
+- **Source code hiện tại**: Đã hoàn tất Foundation + Double-entry Ledger Core + Financial Accounts/Wallets + 45/45 PHPUnit tests pass (bao gồm kịch bản mục 51 trên Ledger).
 - **Trạng thái chi tiết**: Xem [PROGRESS.md](PROGRESS.md).

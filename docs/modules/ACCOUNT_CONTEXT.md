@@ -45,6 +45,6 @@ Quản lý vòng đời mọi loại tài khoản tài chính (tạo mới, ghi 
 - **Test cases**: `TC-ACC-01` (số dư ban đầu ghi vào `EQUITY_OPENING`, không tăng Thu nhập), `TC-ACC-02` (chặn xóa tài khoản đã có giao dịch), `TC-ACC-03` (cảnh báo khi đóng tài khoản còn tiền).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Migration `financial_accounts`, Model, Policy, Actions, Controller, Views.
+- **Đã hoàn thành**: Migration & Model `FinancialAccount`, `FinancialAccountPolicy`, `CreateFinancialAccountAction` (opening balance vào `EQUITY_OPENING`), `UpdateFinancialAccountAction` (optimistic locking `version`), `ArchiveFinancialAccountAction` & `RestoreFinancialAccountAction`, `FinancialAccountController`, FormRequests, Blade views `accounts/*`, và `FinancialAccountTest`.
+- **Chưa hoàn thành**: Sắp xếp thứ tự kéo thả `sort_order` từ UI (sẽ bổ sung kèm Quick Add).
 - **Lỗi đã biết**: Chưa có.

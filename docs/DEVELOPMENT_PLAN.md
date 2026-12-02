@@ -25,9 +25,9 @@
 ## Phase 2 — Financial Core (Double-entry Ledger)
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P2-01 | Schema Currencies, Ledger & Accounts | P1-01 | Migrations `currencies`, `exchange_rates`, `ledger_accounts`, `financial_accounts`, `journal_entries`, `journal_lines`, `transaction_reversals`, `account_balance_projections`, `idempotency_keys`. | InnoDB, FK `RESTRICT`, MySQL CHECK `debit = credit > 0`. | Migration test trên MySQL & SQLite | `pending` | Cao | Không được sửa schema đã khóa tùy tiện |
-| P2-02 | LedgerPostingService & Idempotency | P2-01 | `LedgerPostingService`, khóa theo thứ tự ID tăng dần, `ReversalService`, `IdempotencyGuard`, `RebuildBalanceProjection`. | Không bao giờ lưu bút toán mất cân bằng; không race condition. | Unit & MySQL Integration concurrency tests | `pending` | Rất cao | Phải nghiệm thu 100% trước Phase 3 |
-| P2-03 | Module Ví Tiền & Tài Khoản | P2-02 | CRUD ví, `OpeningBalance` vào `EQUITY_OPENING`, đóng/lưu trữ tài khoản, khôi phục. | Đóng tài khoản còn tiền có cảnh báo; không xóa tài khoản có lịch sử. | Feature: CRUD ví, opening balance, archive | `pending` | Cao | — |
+| P2-01 | Schema Currencies, Ledger & Accounts | P1-01 | Migrations `currencies`, `exchange_rates`, `ledger_accounts`, `financial_accounts`, `journal_entries`, `journal_lines`, `transaction_reversals`, `account_balance_projections`, `idempotency_keys`. | InnoDB, FK `RESTRICT`, MySQL CHECK `debit = credit > 0`. | Migration test trên MySQL & SQLite | `done` | Cao | Đã chạy thành công trên MySQL 9.1 & SQLite test |
+| P2-02 | LedgerPostingService & Idempotency | P2-01 | `LedgerPostingService`, khóa theo thứ tự ID tăng dần, `ReversalService`, `IdempotencyGuard`, `RebuildBalanceProjection`. | Không bao giờ lưu bút toán mất cân bằng; không race condition. | Unit & MySQL Integration concurrency tests | `done` | Rất cao | Đã nghiệm thu kịch bản 10 giao dịch mục 51 đến 1đ |
+| P2-03 | Module Ví Tiền & Tài Khoản | P2-02 | CRUD ví, `OpeningBalance` vào `EQUITY_OPENING`, đóng/lưu trữ tài khoản, khôi phục. | Đóng tài khoản còn tiền có cảnh báo; không xóa tài khoản có lịch sử. | Feature: CRUD ví, opening balance, archive | `done` | Cao | Đã hoàn tất UI, Policy, Optimistic locking `version` |
 
 ---
 

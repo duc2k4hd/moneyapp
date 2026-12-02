@@ -47,6 +47,6 @@
 - **Test cases**: `TC-LED-01` đến `TC-LED-05`, `TC-ACC-51` (kịch bản 10 giao dịch mục 51).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ migrations, models, services, commands và test suite Ledger.
+- **Đã hoàn thành**: Migrations (`currencies`, `exchange_rates`, `ledger_accounts`, `journal_entries`, `journal_lines`, `transaction_reversals`, `account_balance_projections`, `idempotency_keys`), Models append-only, `PostingRequestDTO`/`PostingLineDTO`, `SystemLedgerAccountService`, `LedgerPostingService`, `LedgerIntegrityService`, `IdempotencyService`, Commands (`moneyapp:reconcile-ledger`, `moneyapp:rebuild-balance-projections`), `LedgerController`, view `ledger/index`, và `LedgerCoreTest` (bao gồm kịch bản mục 51).
+- **Chưa hoàn thành**: Concurrency stress test đa tiến trình trực tiếp trên MySQL test DB (sẽ chạy ở Phase 13).
 - **Lỗi đã biết**: Chưa có.

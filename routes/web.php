@@ -9,6 +9,8 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FinancialAccountController;
+use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -47,6 +49,13 @@ Route::middleware(['auth', 'noindex'])->group(function (): void {
 Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/dashboard/privacy-toggle', [DashboardController::class, 'togglePrivacy'])->name('dashboard.privacy-toggle');
+
+    Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
+    Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');
+    Route::post('/accounts/{account}/restore', [FinancialAccountController::class, 'restore'])->name('accounts.restore');
+
+    Route::get('/ledger', [LedgerController::class, 'index'])->name('ledger.index');
+    Route::post('/ledger/rebuild-projections', [LedgerController::class, 'rebuildProjections'])->name('ledger.rebuild');
 
     Route::get('/settings/{section?}', [SettingsController::class, 'index'])->name('settings.index');
     Route::patch('/settings/account/profile', [SettingsController::class, 'updateProfile'])->name('settings.profile.update');

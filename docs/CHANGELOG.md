@@ -4,6 +4,15 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 2 (`P2-01..P2-03`) (2026-12-02)
+
+### Added
+- Enums tài chính (`LedgerAccountType`, `FinancialAccountType`, `FinancialAccountStatus`, `JournalEntryType`, `JournalDirection`).
+- Migrations InnoDB cho `currencies`, `exchange_rates`, `ledger_accounts`, `financial_accounts`, `account_balance_projections`, `journal_entries`, `journal_lines`, `transaction_reversals`, `idempotency_keys` kèm MySQL `CHECK` constraints.
+- `LedgerPostingService`, `LedgerIntegrityService`, `SystemLedgerAccountService`, `IdempotencyService`, `ReconcileLedgerCommand`, `RebuildBalanceProjectionsCommand`.
+- Module Ví Tiền & Tài Khoản (`CreateFinancialAccountAction`, `UpdateFinancialAccountAction`, `ArchiveFinancialAccountAction`, `RestoreFinancialAccountAction`, `FinancialAccountPolicy`, `FinancialAccountController`, `LedgerController`, Blade views).
+- Kiểm thử `LedgerCoreTest` và `FinancialAccountTest` (bao gồm nghiệm thu kịch bản mục 51 đến 1đ): **45/45 tests passed**.
+
 ## [Unreleased] — Phase 1 (`P1-02..P1-04`) (2026-12-02)
 
 ### Added
