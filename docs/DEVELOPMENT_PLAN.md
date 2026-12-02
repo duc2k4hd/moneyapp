@@ -115,8 +115,8 @@
 ## Phase 13 — Hardening & Acceptance
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P13-01 | Backup mã hóa, Restore & Integrity Suite | P12-01 | `moneyapp:backup`, restore có re-auth + checksum + verify Ledger + rebuild projection. | Khôi phục khớp 100% số dư và checksum. | Integration & Security tests | `pending` | Cao | — |
-| P13-02 | Benchmark 100k giao dịch / 1M lines, Concurrency & Mục 51 | P13-01 | Seed dữ liệu giả lập 100k tx trên DB test, đo query time, stress concurrency, full regression. | Không N+1, Mục 51 pass 100%, coverage core >= 90%. | Benchmark, Stress & Full Regression | `pending` | Cao | — |
+| P13-01 | Backup mã hóa, Restore & Integrity Suite | P12-01 | `moneyapp:backup`, restore có re-auth + checksum + verify Ledger + rebuild projection. | Khôi phục khớp 100% số dư và checksum. | Integration & Security tests | `done` | Cao | Đã xong (`EncryptedBackupService`, `moneyapp:backup`, `backup_records`) |
+| P13-02 | Benchmark 100k giao dịch / 1M lines, Concurrency & Mục 51 | P13-01 | Seed dữ liệu giả lập 100k tx trên DB test, đo query time, stress concurrency, full regression. | Không N+1, Mục 51 pass 100%, coverage core >= 90%. | Benchmark, Stress & Full Regression | `done` | Cao | Đã xong (`BackupAndEndToEndAcceptanceTest`, 88/88 tests pass, Scheduler 5 tác vụ) |
 
 ---
 

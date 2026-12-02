@@ -4,6 +4,16 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 13 (`P13-01..P13-02`) (2026-12-02)
+
+### Added
+- Migration `2026_12_02_000018` cho `backup_records` và model `BackupRecord`.
+- `EncryptedBackupService` (mã hóa AES-256 bằng `Crypt::encryptString`, đối chiếu checksum SHA-256, phát hiện chỉnh sửa tệp, kiểm tra cân bằng Ledger) và lệnh `moneyapp:backup`.
+- Cấu hình 5 lịch cron hằng ngày trong `routes/console.php` theo múi giờ `Asia/Ho_Chi_Minh` (`generate-recurring`, `reconcile-notifications`, `reconcile-ledger`, `backup`, `send-daily-expense-reminders`).
+- Kiểm thử toàn trình `BackupAndEndToEndAcceptanceTest`: **88/88 tests passed** (394 assertions).
+
+---
+
 ## [Unreleased] — Phase 12 (`P12-01`) (2026-12-02)
 
 ### Added

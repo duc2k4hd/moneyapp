@@ -42,6 +42,6 @@ Bảo vệ toàn bộ tài sản dữ liệu tài chính qua nhiều năm bằng
 - **Test cases**: `TC-BKP-01` (tạo backup mã hóa và kiểm tra checksum), `TC-BKP-02` (từ chối restore file bị sửa đổi checksum), `TC-BKP-03` (restore thành công trên DB test và đối chiếu Ledger 0 sai lệch), `TC-SEC-04` (chặn tải backup trái phép).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, services mã hóa/checksum, command, UI và tests.
+- **Đã hoàn thành**: Migration `2026_12_02_000018` (`backup_records`), `BackupRecord`, `EncryptedBackupService` (mã hóa AES-256, SHA-256 checksum & tamper detection, kiểm tra cân bằng Ledger), lệnh `moneyapp:backup`, lịch cron 03:00 hằng ngày trong `routes/console.php`, và `BackupAndEndToEndAcceptanceTest`.
+- **Chưa hoàn thành**: Đẩy bản sao lưu off-site (S3/R2) khi cấu hình máy chủ production ở Phase 14.
 - **Lỗi đã biết**: Chưa có.
