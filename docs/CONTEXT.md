@@ -165,6 +165,6 @@ Hệ thống phải trả lời chính xác, truy xuất được đến từng 
 
 ## 7. Trạng Thái Hiện Tại
 
-- **Phase đang thực hiện**: `Phase 4 — Daily Finance` (Đã hoàn thành 100%, sẵn sàng chuyển sang `Phase 5 — Financial Planning & Budgets`)
-- **Source code hiện tại**: Đã hoàn tất Foundation + Ledger Core + Ví Tiền + Danh Mục + Giao Dịch + Quick Add + Tài Chính Hàng Ngày & Lịch Tài Chính (56/56 PHPUnit tests pass).
+- **Phase đang thực hiện**: `Phase 5 — Financial Planning & Budgets` (Đã hoàn thành 100%, sẵn sàng chuyển sang `Phase 6 — Bills & Recurrence`)
+- **Source code hiện tại**: Đã hoàn tất Foundation + Ledger Core + Ví Tiền + Danh Mục + Giao Dịch + Quick Add + Tài Chính Hàng Ngày + Lịch + Kế Hoạch + Ngân Sách (58/58 PHPUnit tests pass).
 - **Trạng thái chi tiết**: Xem [PROGRESS.md](PROGRESS.md).

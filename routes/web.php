@@ -8,11 +8,13 @@ use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DailyFinanceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinancialAccountController;
+use App\Http\Controllers\FinancialPlanController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TransactionController;
@@ -59,6 +61,13 @@ Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void 
     Route::post('/daily/{date}/reopen', [DailyFinanceController::class, 'reopen'])->name('daily.reopen');
 
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
+
+    Route::get('/budgets', [BudgetController::class, 'index'])->name('budgets.index');
+    Route::post('/budgets', [BudgetController::class, 'store'])->name('budgets.store');
+
+    Route::get('/plans', [FinancialPlanController::class, 'index'])->name('plans.index');
+    Route::post('/plans', [FinancialPlanController::class, 'store'])->name('plans.store');
+    Route::post('/plans/{plan}/items', [FinancialPlanController::class, 'storeItem'])->name('plans.items.store');
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
     Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');

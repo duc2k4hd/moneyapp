@@ -4,6 +4,16 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 5 (`P5-01..P5-02`) (2026-12-02)
+
+### Added
+- Enums `PlanPeriodType`, `BudgetRolloverMode`, `PlanItemType`.
+- Migrations InnoDB cho `financial_plans`, `financial_plan_items`, `budgets`, `budget_rules`, `budget_periods`, `budget_rollovers`, `budget_alert_logs`.
+- `BudgetEvaluationService` (tính từ Ledger, bao gồm danh mục con, hạn mức 0 trả `null`, hoàn tiền giảm chi tiêu ròng, chống trùng cảnh báo qua `budget_alert_logs`).
+- `BudgetRolloverService` & `FinancialPlanService` (clone, carry-over chỉ dời mục dự kiến, so sánh thực tế).
+- `BudgetController`, `FinancialPlanController`, views `budgets/index` & `plans/index`.
+- Kiểm thử `BudgetAndPlanTest`: **58/58 tests passed** (214 assertions).
+
 ## [Unreleased] — Phase 4 (`P4-01..P4-02`) (2026-12-02)
 
 ### Added

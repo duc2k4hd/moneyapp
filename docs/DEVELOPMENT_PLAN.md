@@ -51,8 +51,8 @@
 ## Phase 5 — Financial Planning & Budgets
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P5-01 | Kế hoạch tài chính theo kỳ | P3-02 | `financial_plans`, `financial_plan_items`, sao chép kỳ trước, dời khoản dự kiến, so sánh kế hoạch vs thực tế. | Không dời ngày giao dịch thực tế. | Feature: plan CRUD, carry-over | `pending` | Trung bình | — |
-| P5-02 | Ngân sách & Rollover | P3-02 | `budgets`, `budget_rules`, `budget_periods`, ngưỡng 50/80/100/>100%, rollover, lồng nhau không cộng trùng. | Hạn mức 0 không chia 0; hoàn tiền giảm chi tiêu ngân sách. | Unit & Feature: zero limit, rollover, refund | `pending` | Cao | — |
+| P5-01 | Kế hoạch tài chính theo kỳ | P3-02 | `financial_plans`, `financial_plan_items`, sao chép kỳ trước, dời khoản dự kiến, so sánh kế hoạch vs thực tế. | Không dời ngày giao dịch thực tế. | Feature: plan CRUD, carry-over | `done` | Trung bình | Đã hoàn tất `FinancialPlanService`, `FinancialPlanController`, UI & Tests |
+| P5-02 | Ngân sách & Rollover | P3-02 | `budgets`, `budget_rules`, `budget_periods`, ngưỡng 50/80/100/>100%, rollover, lồng nhau không cộng trùng. | Hạn mức 0 không chia 0; hoàn tiền giảm chi tiêu ngân sách. | Unit & Feature: zero limit, rollover, refund | `done` | Cao | Đã hoàn tất `BudgetEvaluationService`, `BudgetRolloverService`, `BudgetController` & UI |
 
 ---
 

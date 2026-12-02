@@ -40,6 +40,6 @@ Cho phép người dùng chủ động lập bản kế hoạch tài chính theo
 - **Test cases**: `TC-PLN-01` (sao chép cấu trúc kỳ trước), `TC-PLN-02` (carry-over chỉ chuyển mục `planned`, giữ nguyên ngày giao dịch thực tế).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, services, controller và views kế hoạch.
+- **Đã hoàn thành**: Migrations & Models (`FinancialPlan`, `FinancialPlanItem`), `FinancialPlanService` (clone, carry-over chỉ dời mục dự kiến, so sánh với Ledger thực tế), `FinancialPlanController`, view `plans/index`, và `BudgetAndPlanTest`.
+- **Chưa hoàn thành**: Nút giao diện kích hoạt clone/carry-over trực tiếp trên trang chi tiết kế hoạch (logic backend đã hoàn tất & test).
 - **Lỗi đã biết**: Chưa có.

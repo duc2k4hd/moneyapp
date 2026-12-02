@@ -43,6 +43,6 @@ Giúp người dùng thiết lập hạn mức chi tiêu theo kỳ (ngày, tuầ
 - **Test cases**: `TC-BUD-01`, `TC-BUD-02`, `TC-BUD-03` (hoàn tiền giảm chi tiêu ngân sách), `TC-BUD-04` (rollover không đổi số dư ví).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, services, rollover engine, UI và tests.
+- **Đã hoàn thành**: Migrations & Models (`Budget`, `BudgetRule`, `BudgetPeriod`, `BudgetRollover`, `BudgetAlertLog`), `BudgetEvaluationService` (hạn mức 0 trả `null`, hoàn tiền giảm chi tiêu, chống trùng cảnh báo), `BudgetRolloverService`, `BudgetController`, view `budgets/index`, và `BudgetAndPlanTest`.
+- **Chưa hoàn thành**: Đẩy cảnh báo ngưỡng ngân sách ra `Outbox` gửi email (sẽ kết nối tại Phase 10).
 - **Lỗi đã biết**: Chưa có.
