@@ -43,8 +43,8 @@
 ## Phase 4 — Daily Finance
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P4-01 | Quản lý tài chính hàng ngày | P3-02 | `daily_finance_reviews`, xác nhận đủ, xác nhận không phát sinh, mở lại, tự chuyển `needs_review` khi sửa giao dịch ngày đã xác nhận. | Không nhầm ngày không tiêu với ngày quên nhập. | Feature: state transitions & boundary 23:59/00:00 | `pending` | Trung bình | — |
-| P4-02 | Dashboard cơ bản & Lịch tài chính cơ bản | P4-01 | Widget số dư thực, thu/chi hôm nay/tháng, Calendar Day/Week/Month/Agenda. | Số liệu khớp 100% Ledger; mobile ưu tiên Agenda. | Feature & Browser tests | `pending` | Trung bình | — |
+| P4-01 | Quản lý tài chính hàng ngày | P3-02 | `daily_finance_reviews`, xác nhận đủ, xác nhận không phát sinh, mở lại, tự chuyển `needs_review` khi sửa giao dịch ngày đã xác nhận. | Không nhầm ngày không tiêu với ngày quên nhập. | Feature: state transitions & boundary 23:59/00:00 | `done` | Trung bình | Đã hoàn tất `DailyFinanceService`, hook với Create/Update/Void Transaction |
+| P4-02 | Dashboard cơ bản & Lịch tài chính cơ bản | P4-01 | Widget số dư thực, thu/chi hôm nay/tháng, Calendar Day/Week/Month/Agenda. | Số liệu khớp 100% Ledger; mobile ưu tiên Agenda. | Feature & Browser tests | `done` | Trung bình | Đã hoàn tất `CalendarController` (Desktop Grid + Mobile Agenda) & `DailyFinanceAndCalendarTest` |
 
 ---
 

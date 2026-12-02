@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Transactions\Actions;
 
+use App\Domain\DailyFinance\Services\DailyFinanceService;
 use App\Domain\Ledger\Services\IdempotencyService;
 use App\Domain\Ledger\Services\LedgerPostingService;
 use App\Domain\Transactions\Services\TransactionLedgerMapper;
@@ -26,6 +27,7 @@ final class CreateTransactionAction
         private readonly LedgerPostingService $ledgerPosting,
         private readonly TransactionLedgerMapper $mapper,
         private readonly IdempotencyService $idempotency,
+        private readonly DailyFinanceService $dailyFinance,
     ) {}
 
     /**
@@ -166,6 +168,7 @@ final class CreateTransactionAction
             if ($status === TransactionStatus::Posted) {
                 $postingDto = $this->mapper->toPostingRequest($tx);
                 $this->ledgerPosting->post($postingDto);
+                $this->dailyFinance->markNeedsReviewIfConfirmed($userId, $effectiveDate);
             }
 
             AuditLogger::recordForModel($userId, $tx, 'transaction.created', null, [

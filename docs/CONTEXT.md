@@ -165,6 +165,6 @@ Hệ thống phải trả lời chính xác, truy xuất được đến từng 
 
 ## 7. Trạng Thái Hiện Tại
 
-- **Phase đang thực hiện**: `Phase 3 — Transaction Management` (Đã hoàn thành 100%, sẵn sàng chuyển sang `Phase 4 — Daily Finance`)
-- **Source code hiện tại**: Đã hoàn tất Foundation + Ledger Core + Ví Tiền + Danh Mục + Giao Dịch (Split, Edit/Void, Refund, Quick Add Livewire) + Dashboard đọc số liệu thực từ Ledger.
+- **Phase đang thực hiện**: `Phase 4 — Daily Finance` (Đã hoàn thành 100%, sẵn sàng chuyển sang `Phase 5 — Financial Planning & Budgets`)
+- **Source code hiện tại**: Đã hoàn tất Foundation + Ledger Core + Ví Tiền + Danh Mục + Giao Dịch + Quick Add + Tài Chính Hàng Ngày & Lịch Tài Chính (56/56 PHPUnit tests pass).
 - **Trạng thái chi tiết**: Xem [PROGRESS.md](PROGRESS.md).

@@ -4,6 +4,14 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 4 (`P4-01..P4-02`) (2026-12-02)
+
+### Added
+- `DailyReviewStatus` Enum, migration & model `daily_finance_reviews`.
+- `DailyFinanceService` (tính số dư đầu/cuối ngày từ Ledger, xác nhận `confirmed`/`no_activity`, mở lại ngày, tự động chuyển `needs_review` khi thêm/sửa/hủy giao dịch trên ngày đã xác nhận).
+- `DailyFinanceController` (`/daily/{date?}`) & `CalendarController` (`/calendar` Desktop Grid + Mobile Agenda).
+- Kiểm thử `DailyFinanceAndCalendarTest`: **56/56 tests passed** (197 assertions).
+
 ## [Unreleased] — Phase 3 (`P3-01..P3-03`) (2026-12-02)
 
 ### Added

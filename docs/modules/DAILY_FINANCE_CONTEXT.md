@@ -42,6 +42,6 @@ Giúp người dùng theo dõi tài chính chi tiết theo từng ngày lịch, 
 - **Test cases**: `TC-DAY-01` (chuyển sang `needs_review` khi có biến động sau xác nhận), `TC-DAY-02` (chặn xác nhận `no_activity` khi đã có giao dịch), `TC-DAY-03` (ranh giới 23:59 / 00:00 `Asia/Ho_Chi_Minh`).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Migration, Model, Listeners, Controller, Views.
+- **Đã hoàn thành**: `DailyReviewStatus`, migration & model `DailyFinanceReview`, `DailyFinanceService` (tích hợp hook tự động `needs_review` trong Create/Update/Void Transaction), `DailyFinanceController`, `CalendarController`, views `daily/show` & `calendar/index`, và `DailyFinanceAndCalendarTest`.
+- **Chưa hoàn thành**: Tích hợp hiển thị hóa đơn/khoản định kỳ đến hạn trong ngày (Phase 6) và nhắc nhập chi tiêu lúc 22:00 (Phase 10).
 - **Lỗi đã biết**: Chưa có.

@@ -8,7 +8,9 @@ use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DailyFinanceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinancialAccountController;
 use App\Http\Controllers\LedgerController;
@@ -51,6 +53,12 @@ Route::middleware(['auth', 'noindex'])->group(function (): void {
 Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/dashboard/privacy-toggle', [DashboardController::class, 'togglePrivacy'])->name('dashboard.privacy-toggle');
+
+    Route::get('/daily/{date?}', [DailyFinanceController::class, 'show'])->name('daily.show');
+    Route::post('/daily/{date}/confirm', [DailyFinanceController::class, 'confirm'])->name('daily.confirm');
+    Route::post('/daily/{date}/reopen', [DailyFinanceController::class, 'reopen'])->name('daily.reopen');
+
+    Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
     Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');

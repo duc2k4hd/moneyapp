@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Transactions\Actions;
 
+use App\Domain\DailyFinance\Services\DailyFinanceService;
 use App\Domain\Ledger\Services\LedgerPostingService;
 use App\Enums\TransactionStatus;
 use App\Exceptions\FinancialInvariantException;
@@ -15,6 +16,7 @@ final class VoidTransactionAction
 {
     public function __construct(
         private readonly LedgerPostingService $ledgerPosting,
+        private readonly DailyFinanceService $dailyFinance,
     ) {}
 
     public function execute(Transaction $transaction, int $userId, string $reason = 'Người dùng hủy giao dịch'): Transaction
@@ -29,6 +31,7 @@ final class VoidTransactionAction
                 if ($activeEntry !== null) {
                     $this->ledgerPosting->reverse($activeEntry, $userId, $reason, 'void');
                 }
+                $this->dailyFinance->markNeedsReviewIfConfirmed($userId, $transaction->effective_date->toDateString());
             }
 
             $oldStatus = $transaction->status->value;

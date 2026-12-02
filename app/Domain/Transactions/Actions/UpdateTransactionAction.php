@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Domain\Transactions\Actions;
 
+use App\Domain\DailyFinance\Services\DailyFinanceService;
 use App\Domain\Ledger\Services\LedgerPostingService;
 use App\Domain\Transactions\Services\TransactionLedgerMapper;
 use App\Enums\TransactionStatus;
@@ -20,6 +21,7 @@ final class UpdateTransactionAction
     public function __construct(
         private readonly LedgerPostingService $ledgerPosting,
         private readonly TransactionLedgerMapper $mapper,
+        private readonly DailyFinanceService $dailyFinance,
     ) {}
 
     /**
@@ -103,6 +105,8 @@ final class UpdateTransactionAction
 
             if ($newStatus === TransactionStatus::Posted) {
                 $this->ledgerPosting->post($this->mapper->toPostingRequest($transaction));
+                $this->dailyFinance->markNeedsReviewIfConfirmed((int) $transaction->user_id, $oldSnapshot['effective_date']->toDateString());
+                $this->dailyFinance->markNeedsReviewIfConfirmed((int) $transaction->user_id, (string) $effectiveDate);
             }
 
             AuditLogger::recordForModel($transaction->user_id, $transaction, 'transaction.updated', $oldSnapshot, $transaction->only(array_keys($oldSnapshot)));
