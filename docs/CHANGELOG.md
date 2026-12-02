@@ -4,6 +4,17 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 10 (`P10-01`) (2026-12-02)
+
+### Added
+- Migration `2026_12_02_000016` cho `notifications`, `outbox_messages`, `notification_deliveries`, `scheduler_runs` và các models `AppNotification`, `OutboxMessage`, `NotificationDelivery`, `SchedulerRun`.
+- `NotificationOutboxService`, `DispatchOutboxMessageJob`, `MoneyAppNotificationMail` (hỗ trợ `email_privacy_mode` ẩn số tiền, chống gửi trùng theo `idempotency_key`, tự động đánh dấu `expired` nếu quá hạn sau downtime).
+- Commands `moneyapp:send-daily-expense-reminders` và `moneyapp:reconcile-notifications`.
+- `NotificationController` và giao diện `notifications/index.blade.php` (lọc chưa đọc, đánh dấu đã đọc từng mục / tất cả, gửi email thử).
+- Kiểm thử `NotificationsAndOutboxTest`: **78/78 tests passed** (329 assertions).
+
+---
+
 ## [Unreleased] — Phase 9 (`P9-01..P9-02`) (2026-12-02)
 
 ### Added

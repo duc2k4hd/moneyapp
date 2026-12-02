@@ -45,6 +45,6 @@ Cung cấp hệ thống nhắc nhở thông minh (đặc biệt nhắc nhập ch
 - **Test cases**: `TC-NOT-01` (không gửi nhắc 22h nếu ngày đã `confirmed` hoặc `no_activity`), `TC-NOT-02` (chế độ email riêng tư không chứa số tiền), `TC-NOT-03` (idempotency ngăn gửi trùng email), `TC-NOT-04` (bỏ qua outbox quá hạn sau downtime).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Bảng `jobs`, `job_batches`, `failed_jobs` mặc định Laravel.
-- **Chưa hoàn thành**: Toàn bộ Outbox, Delivery logs, Mailables, Commands và Notification UI.
+- **Đã hoàn thành**: Migration `2026_12_02_000016`, `AppNotification`, `OutboxMessage`, `NotificationDelivery`, `SchedulerRun`, `NotificationOutboxService`, `DispatchOutboxMessageJob`, `MoneyAppNotificationMail`, Commands `moneyapp:send-daily-expense-reminders` & `moneyapp:reconcile-notifications`, `NotificationController`, `notifications/index.blade.php`, và `NotificationsAndOutboxTest` (`TC-NOT-01..04`).
+- **Chưa hoàn thành**: Cảnh báo dòng tiền/ngân sách định kỳ qua cron (bổ sung khi cấu hình Scheduler Phase 14).
 - **Lỗi đã biết**: Chưa có.

@@ -92,7 +92,7 @@
 ## Phase 10 — Notifications & Automation
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P10-01 | Outbox, Email 22h, Nhắc hạn & Notification Center | P4-01, P6-02, P9-02 | `outbox_messages`, `notification_deliveries`, email riêng tư, nhắc 22h, nhắc hóa đơn/nợ, cảnh báo ngân sách/dòng tiền. | Không gửi trùng; không gửi email lỗi thời sau downtime; không gửi mail thật khi test. | Feature & Queue retry tests | `pending` | Cao | — |
+| P10-01 | Outbox, Email 22h, Nhắc hạn & Notification Center | P4-01, P6-02, P9-02 | `outbox_messages`, `notification_deliveries`, email riêng tư, nhắc 22h, nhắc hóa đơn/nợ, cảnh báo ngân sách/dòng tiền. | Không gửi trùng; không gửi email lỗi thời sau downtime; không gửi mail thật khi test. | Feature & Queue retry tests | `done` | Cao | Đã xong (`NotificationOutboxService`, Commands, `NotificationController`, `NotificationsAndOutboxTest`) |
 
 ---
 

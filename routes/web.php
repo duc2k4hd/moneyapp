@@ -22,6 +22,7 @@ use App\Http\Controllers\FinancialAccountController;
 use App\Http\Controllers\FinancialPlanController;
 use App\Http\Controllers\InstallmentController;
 use App\Http\Controllers\LedgerController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\RecurringRuleController;
 use App\Http\Controllers\Reports\CashFlowController;
 use App\Http\Controllers\Reports\ForecastController;
@@ -119,6 +120,11 @@ Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void 
     Route::get('/cash-flow', [CashFlowController::class, 'index'])->name('cash-flow.index');
     Route::get('/forecast', [ForecastController::class, 'index'])->name('forecast.index');
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.mark-read');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.mark-all-read');
+    Route::post('/settings/notifications/test-email', [NotificationController::class, 'sendTestEmail'])->name('settings.notifications.test-email');
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
     Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');
