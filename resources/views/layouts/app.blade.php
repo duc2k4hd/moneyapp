@@ -258,6 +258,11 @@
                         <span>{{ session('status') }}</span>
                     </div>
                 @endif
+                @if (session('error'))
+                    <div class="mb-4 px-3.5 py-2.5 text-[13px] rounded-[6px] bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] flex items-center justify-between">
+                        <span>{{ session('error') }}</span>
+                    </div>
+                @endif
 
                 @if ($errors->any())
                     <div class="mb-4 px-3.5 py-2.5 text-[13px] rounded-[6px] bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626]">

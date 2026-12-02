@@ -177,46 +177,61 @@ final class GoogleSheetBankSyncService
                 continue;
             }
 
-            DB::transaction(function () use ($sync, $row, $txAt, $ref, $fingerprint): void {
-                $isIncome = $row['direction'] === 'in';
-                $txType = $isIncome ? TransactionType::Income : TransactionType::Expense;
+            try {
+                DB::transaction(function () use ($sync, $row, $txAt, $ref, $fingerprint): void {
+                    $isIncome = $row['direction'] === 'in';
+                    $txType = $isIncome ? TransactionType::Income : TransactionType::Expense;
 
-                $cleanContent = trim($row['content']);
-                $titlePrefix = $isIncome ? 'Thu '.$sync->bank_name : 'Chi '.$sync->bank_name;
-                $title = $cleanContent !== ''
-                    ? mb_substr($titlePrefix.': '.$cleanContent, 0, 180)
-                    : $titlePrefix.($ref ? ' #'.$ref : '');
+                    $cleanContent = trim($row['content']);
+                    $titlePrefix = $isIncome ? 'Thu '.$sync->bank_name : 'Chi '.$sync->bank_name;
+                    $title = $cleanContent !== ''
+                        ? mb_substr($titlePrefix.': '.$cleanContent, 0, 180)
+                        : $titlePrefix.($ref ? ' #'.$ref : '');
 
-                $payload = [
-                    'type' => $txType,
-                    'title' => $title,
-                    'amount_minor' => $row['amount_minor'],
-                    'effective_date' => $txAt->toDateString(),
-                    'occurred_at' => $txAt->format('Y-m-d H:i:s'),
-                    'note' => trim('Đồng bộ SePay Sheet'.($ref ? " | Mã tham chiếu: {$ref}" : '').($cleanContent !== '' ? " | {$cleanContent}" : '')),
-                ];
+                    $payload = [
+                        'type' => $txType,
+                        'title' => $title,
+                        'amount_minor' => $row['amount_minor'],
+                        'effective_date' => $txAt->toDateString(),
+                        'occurred_at' => $txAt->format('Y-m-d H:i:s'),
+                        'note' => trim('Đồng bộ SePay Sheet'.($ref ? " | Mã tham chiếu: {$ref}" : '').($cleanContent !== '' ? " | {$cleanContent}" : '')),
+                    ];
 
-                if ($isIncome) {
-                    $payload['destination_account_id'] = (int) $sync->financial_account_id;
-                } else {
-                    $payload['source_account_id'] = (int) $sync->financial_account_id;
+                    if ($isIncome) {
+                        $payload['destination_account_id'] = (int) $sync->financial_account_id;
+                    } else {
+                        $payload['source_account_id'] = (int) $sync->financial_account_id;
+                    }
+
+                    $idempotencyKey = 'sheet_sync:'.$sync->id.':'.($ref ?? $fingerprint);
+                    $tx = $this->createTransaction->execute((int) $sync->user_id, $payload, $idempotencyKey);
+
+                    BankSheetSyncLog::create([
+                        'bank_sheet_sync_id' => $sync->id,
+                        'transaction_id' => $tx->id,
+                        'reference_code' => $ref,
+                        'fingerprint' => $fingerprint,
+                        'transaction_at' => $txAt,
+                        'direction' => $row['direction'],
+                        'amount_minor' => $row['amount_minor'],
+                        'accumulated_minor' => $row['accumulated_minor'],
+                        'content' => mb_substr($cleanContent, 0, 255),
+                    ]);
+                });
+            } catch (Throwable $e) {
+                $msg = $e->getMessage();
+                if (str_contains($msg, 'không đủ')) {
+                    $msg .= ' Hãy vào mục Ví Tiền → Sửa ví này và tích "Cho phép số dư âm" (hoặc cập nhật số dư ban đầu) rồi bấm Đồng bộ ngay lại.';
                 }
 
-                $idempotencyKey = 'sheet_sync:'.$sync->id.':'.($ref ?? $fingerprint);
-                $tx = $this->createTransaction->execute((int) $sync->user_id, $payload, $idempotencyKey);
-
-                BankSheetSyncLog::create([
-                    'bank_sheet_sync_id' => $sync->id,
-                    'transaction_id' => $tx->id,
-                    'reference_code' => $ref,
-                    'fingerprint' => $fingerprint,
-                    'transaction_at' => $txAt,
-                    'direction' => $row['direction'],
-                    'amount_minor' => $row['amount_minor'],
-                    'accumulated_minor' => $row['accumulated_minor'],
-                    'content' => mb_substr($cleanContent, 0, 255),
+                $sync->update([
+                    'last_synced_at' => now(),
+                    'last_sync_status' => 'error',
+                    'last_sync_message' => mb_substr($msg, 0, 500),
                 ]);
-            });
+
+                throw new FinancialInvariantException($msg, previous: $e);
+            }
 
             if ($ref !== null) {
                 $existingRefs[$ref] = true;
