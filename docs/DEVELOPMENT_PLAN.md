@@ -76,8 +76,8 @@
 ## Phase 8 — Savings, Assets & Net Worth
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P8-01 | Quỹ tiết kiệm thực/ảo & Mục tiêu | P3-02 | `savings_goals`, `savings_allocations`, `savings_contributions`, ước tính ngày đạt mục tiêu. | Quỹ ảo không tăng tổng tài sản; chuyển tiết kiệm không tính chi phí. | Feature tests | `pending` | Trung bình | — |
-| P8-02 | Tài sản, Đầu tư & Giá trị tài sản ròng | P3-02 | `assets`, `asset_valuations`, `investment_holdings`, `balance_snapshots`, màn hình Net Worth. | Net Worth lịch sử dùng giá trị tại thời điểm lịch sử; không đếm trùng. | Feature & Unit tests | `pending` | Cao | — |
+| P8-01 | Quỹ tiết kiệm thực/ảo & Mục tiêu | P3-02 | `savings_goals`, `savings_allocations`, `savings_contributions`, ước tính ngày đạt mục tiêu. | Quỹ ảo không tăng tổng tài sản; chuyển tiết kiệm không tính chi phí. | Feature tests | `done` | Trung bình | Đã xong (`SavingsService`, `SavingController`) |
+| P8-02 | Tài sản, Đầu tư & Giá trị tài sản ròng | P3-02 | `assets`, `asset_valuations`, `investment_holdings`, `balance_snapshots`, màn hình Net Worth. | Net Worth lịch sử dùng giá trị tại thời điểm lịch sử; không đếm trùng. | Feature & Unit tests | `done` | Cao | Đã xong (`AssetAndNetWorthService`, `InvestmentService`, `NetWorthController`) |
 
 ---
 

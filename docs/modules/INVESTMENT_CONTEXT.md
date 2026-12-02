@@ -41,6 +41,6 @@ Theo dõi danh mục đầu tư (cổ phiếu, chứng chỉ quỹ, vàng đầu
 - **Test cases**: `TC-INV-01` (mua 100cp giá 20k + 100cp giá 30k -> giá vốn TB 25k, bán 100cp giá 28k -> lãi thực hiện +300k), `TC-INV-02` (bán lỗ cân bằng Ledger), `TC-INV-03` (cổ tức tính vào Income).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, calculator `bcmath`, actions, UI và tests.
+- **Đã hoàn thành**: `investment_holdings`, `investment_transactions`, `InvestmentService` (Weighted Average Cost bằng `bcmath`, mua/bán/cổ tức cân bằng Ledger), UI trong `assets/index.blade.php`, và tests.
+- **Chưa hoàn thành**: Báo cáo hiệu suất danh mục theo kỳ (Phase 9).
 - **Lỗi đã biết**: Chưa có.

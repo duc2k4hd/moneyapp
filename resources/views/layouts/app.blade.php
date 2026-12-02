@@ -112,6 +112,18 @@
                         <i data-lucide="calendar-clock" class="w-4 h-4 shrink-0"></i>
                         <span x-show="sidebarOpen" class="truncate">Trả Góp</span>
                     </a>
+                    <a href="{{ route('savings.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('savings.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="piggy-bank" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Tiết Kiệm &amp; Mục Tiêu</span>
+                    </a>
+                    <a href="{{ route('assets.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('assets.*') || request()->routeIs('investments.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="gem" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Tài Sản &amp; Đầu Tư</span>
+                    </a>
+                    <a href="{{ route('net-worth.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('net-worth.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="trending-up" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Tài Sản Ròng</span>
+                    </a>
                 </div>
 
                 <div>

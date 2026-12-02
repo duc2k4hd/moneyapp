@@ -43,6 +43,6 @@ Giúp người dùng tích lũy tiền cho các quỹ tài chính cá nhân (Qu�
 - **Test cases**: `TC-SAV-01` (nạp 5M vào sổ tiết kiệm không làm tăng Chi phí), `TC-SAV-02` (tạo quỹ ảo 10M trên ví 20M -> Tổng tài sản vẫn là 20M, không thành 30M), `TC-SAV-03` (tiền lãi tiết kiệm ghi nhận vào `income`).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, services, actions, UI và tests tiết kiệm.
+- **Đã hoàn thành**: Migration `2026_12_02_000014` (`savings_goals`, `savings_allocations`, `savings_contributions`), Models, `SavingsService` (quỹ thực `saving_transfer` vs quỹ ảo `virtual_allocation`), `SavingController`, `savings/index.blade.php`, và `SavingsAssetsAndNetWorthTest`.
+- **Chưa hoàn thành**: Nhắc nhở góp quỹ định kỳ tự động (Phase 10).
 - **Lỗi đã biết**: Chưa có.

@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Assets\AssetController;
+use App\Http\Controllers\Assets\NetWorthController;
 use App\Http\Controllers\Auth\AppPinLockController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
@@ -21,6 +23,7 @@ use App\Http\Controllers\FinancialPlanController;
 use App\Http\Controllers\InstallmentController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\RecurringRuleController;
+use App\Http\Controllers\Savings\SavingController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Auth;
@@ -93,6 +96,22 @@ Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void 
 
     Route::get('/installments', [InstallmentController::class, 'index'])->name('installments.index');
     Route::post('/installments', [InstallmentController::class, 'store'])->name('installments.store');
+
+    Route::get('/savings', [SavingController::class, 'index'])->name('savings.index');
+    Route::post('/savings', [SavingController::class, 'store'])->name('savings.store');
+    Route::post('/savings/{goal}/deposit', [SavingController::class, 'deposit'])->name('savings.deposit');
+    Route::post('/savings/{goal}/interest', [SavingController::class, 'recordInterest'])->name('savings.interest');
+    Route::post('/savings/{goal}/allocate', [SavingController::class, 'allocateVirtual'])->name('savings.allocate');
+    Route::post('/savings/{goal}/release', [SavingController::class, 'releaseVirtual'])->name('savings.release');
+
+    Route::get('/assets', [AssetController::class, 'index'])->name('assets.index');
+    Route::post('/assets', [AssetController::class, 'store'])->name('assets.store');
+    Route::post('/assets/{asset}/valuations', [AssetController::class, 'recordValuation'])->name('assets.valuations.store');
+    Route::post('/investments/buy', [AssetController::class, 'buyInvestment'])->name('investments.buy');
+    Route::post('/investments/{holding}/sell', [AssetController::class, 'sellInvestment'])->name('investments.sell');
+
+    Route::get('/net-worth', [NetWorthController::class, 'index'])->name('net-worth.index');
+    Route::post('/net-worth/snapshots', [NetWorthController::class, 'captureSnapshot'])->name('net-worth.snapshots.store');
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
     Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');

@@ -41,6 +41,6 @@ Theo dõi toàn bộ tài sản cá nhân (vàng, bất động sản, phương 
 - **Test cases**: `TC-ASS-01` (cập nhật giá hôm nay không sửa Net Worth tháng trước), `TC-ASS-02` (không đếm trùng tài sản gắn tài khoản), `TC-ASS-03` (tính chính xác Net Worth mục 51 = 41.250.000đ).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, services, controller, views và tests.
+- **Đã hoàn thành**: Migration `2026_12_02_000014` (`assets`, `asset_transactions`, `asset_valuations`, `balance_snapshots`), `AssetAndNetWorthService` (định giá theo ngày, Net Worth lịch sử chống đếm trùng), `AssetController`, `NetWorthController`, views `assets/index.blade.php`, `net_worth/index.blade.php`, và `SavingsAssetsAndNetWorthTest`.
+- **Chưa hoàn thành**: Biểu đồ xu hướng Net Worth tích hợp trong Báo cáo Phase 9.
 - **Lỗi đã biết**: Chưa có.

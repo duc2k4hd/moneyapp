@@ -36,6 +36,6 @@ Giúp người dùng đặt mục tiêu tài chính dài hạn/ngắn hạn (mua
 - **Test cases**: `TC-GOL-01` (tính chính xác số tháng còn lại khi đóng góp đều), `TC-GOL-02` (cảnh báo chậm tiến độ), `TC-GOL-03` (trả `null` khi đóng góp dự kiến = 0).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ service tính dự kiến, UI mục tiêu và tests.
+- **Đã hoàn thành**: Theo dõi tiến độ mục tiêu (`SavingsGoal::progressPercent()`, `estimatedMonthsToTarget()`), tự động chuyển trạng thái `Completed`, UI `savings/index.blade.php`, và tests.
+- **Chưa hoàn thành**: Mô phỏng điều chỉnh kịch bản mục tiêu theo dòng tiền (Phase 9).
 - **Lỗi đã biết**: Chưa có.

@@ -4,6 +4,17 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 8 (`P8-01..P8-02`) (2026-12-02)
+
+### Added
+- Enums `SavingFundType`, `GoalStatus`, `AssetType`.
+- Migration InnoDB `2026_12_02_000014` cho `savings_goals`, `savings_allocations`, `savings_contributions`, `assets`, `asset_transactions`, `asset_valuations`, `investment_holdings`, `investment_transactions`, `balance_snapshots`.
+- `SavingsService` (phân tách quỹ tiết kiệm thực gắn `saving_transfer` vs quỹ ảo `virtual_allocation` không đụng Ledger), `InvestmentService` (Weighted Average Cost bằng `bcmath`, hạch toán lãi/lỗ thực hiện & phí), `AssetAndNetWorthService` (định giá theo ngày `asset_valuations`, tính Net Worth lịch sử chống đếm trùng `is_standalone`, chụp `balance_snapshots`).
+- `SavingController`, `AssetController`, `NetWorthController`, views `savings/index`, `assets/index`, `net_worth/index`.
+- Kiểm thử `SavingsAssetsAndNetWorthTest`: **69/69 tests passed** (285 assertions).
+
+---
+
 ## [Unreleased] — Phase 7 (`P7-01..P7-03`) (2026-12-02)
 
 ### Added
