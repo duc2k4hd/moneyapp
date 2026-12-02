@@ -37,6 +37,6 @@ Theo dõi chính xác sự dịch chuyển tiền thật vào và ra khỏi ph�
 - **Test cases**: `TC-CSH-01` (chuyển nội bộ cùng phạm vi không làm phình Inflow/Outflow), `TC-CSH-02` (kiểm chứng bất biến Closing == Opening + Net trên tập dữ liệu mục 51), `TC-CSH-03` (lọc 1 ví hiển thị đúng tiền vào/ra của ví đó).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: `CashFlowStatementService`, `CashFlowClassifier`, Controller, Views.
+- **Đã hoàn thành**: `CashFlowService::analyze()` (loại trừ chuyển nội bộ cùng phạm vi $S$, chuỗi ngày), `CashFlowController`, `cash_flow/index.blade.php` và `CashFlowForecastAndReportsTest`.
+- **Chưa hoàn thành**: Xuất báo cáo dòng tiền ra PDF/Excel (Phase 11).
 - **Lỗi đã biết**: Chưa có.

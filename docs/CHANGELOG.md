@@ -4,6 +4,18 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 9 (`P9-01..P9-02`) (2026-12-02)
+
+### Added
+- Migration `2026_12_02_000015` cho `report_snapshots` và model `ReportSnapshot`.
+- `CashFlowService` (tính dòng tiền thực tế loại trừ chuyển nội bộ cùng phạm vi $S$, bảo toàn `Closing = Opening + NetCashFlow`).
+- `ForecastService` (dự báo 7–365 ngày theo 3 kịch bản `baseline` / `conservative` / `stress` bằng `bcmath`, chống đếm trùng giữa giao dịch `pending`, hóa đơn, lịch nợ/trả góp và quy tắc định kỳ).
+- `ReportService` (tính thu nhập, chi tiêu ròng sau hoàn tiền, tỷ lệ tiết kiệm, cơ cấu danh mục và phát hiện chi tiêu đột biến > 25% / giao dịch nghi trùng).
+- `CashFlowController`, `ForecastController`, `ReportController`, views `cash_flow/index`, `forecast/index`, `reports/index`.
+- Kiểm thử `CashFlowForecastAndReportsTest`: **73/73 tests passed** (311 assertions).
+
+---
+
 ## [Unreleased] — Phase 8 (`P8-01..P8-02`) (2026-12-02)
 
 ### Added

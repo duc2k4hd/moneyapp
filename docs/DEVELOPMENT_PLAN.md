@@ -84,8 +84,8 @@
 ## Phase 9 — Cash Flow, Forecast & Reports
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P9-01 | Dòng tiền thực tế & Dự báo | P6-02, P7-03, P8-02 | Cash Flow thực tế (loại trừ chuyển nội bộ cùng phạm vi), Forecast 7–365 ngày theo kịch bản. | Không đếm trùng nghĩa vụ; số dư cuối kỳ = đầu kỳ + ròng. | Feature & Integration tests | `pending` | Cao | — |
-| P9-02 | Báo cáo, Drill-down, Dashboard hoàn chỉnh & Phát hiện bất thường | P9-01 | Báo cáo thu/chi/tài sản/so sánh kỳ, drill-down tới giao dịch nguồn, thống kê bất thường. | Tổng giao dịch drill-down khớp tuyệt đối số liệu báo cáo. | Feature & Browser tests | `pending` | Cao | — |
+| P9-01 | Dòng tiền thực tế & Dự báo | P6-02, P7-03, P8-02 | Cash Flow thực tế (loại trừ chuyển nội bộ cùng phạm vi), Forecast 7–365 ngày theo kịch bản. | Không đếm trùng nghĩa vụ; số dư cuối kỳ = đầu kỳ + ròng. | Feature & Integration tests | `done` | Cao | Đã xong (`CashFlowService`, `ForecastService`) |
+| P9-02 | Báo cáo, Drill-down, Dashboard hoàn chỉnh & Phát hiện bất thường | P9-01 | Báo cáo thu/chi/tài sản/so sánh kỳ, drill-down tới giao dịch nguồn, thống kê bất thường. | Tổng giao dịch drill-down khớp tuyệt đối số liệu báo cáo. | Feature & Browser tests | `done` | Cao | Đã xong (`ReportService`, `report_snapshots`, UI & tests) |
 
 ---
 

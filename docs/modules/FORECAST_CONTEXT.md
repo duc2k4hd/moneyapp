@@ -38,6 +38,6 @@ Giúp người dùng nhìn thấy trước biến động số dư trong 7, 30, 
 - **Test cases**: `TC-FRC-01` (khử trùng 3 nguồn cùng 1 hóa đơn tiền nhà), `TC-FRC-02` (số dư hiện tại 8M, chi 2M + 4M -> âm 1M trước lương +16M -> cảnh báo thiếu hụt), `TC-FRC-03` (thu dự kiến không làm tăng số dư thực).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ services khử trùng/dự báo, command, UI biểu đồ và tests.
+- **Đã hoàn thành**: `ForecastService::forecast()` (7–365 ngày, 3 kịch bản bằng `bcmath`, chống đếm trùng nguồn nghĩa vụ, cảnh báo âm số dư), `ForecastController`, `forecast/index.blade.php` và `CashFlowForecastAndReportsTest`.
+- **Chưa hoàn thành**: Cảnh báo dòng tiền tự động qua Outbox/Email (Phase 10).
 - **Lỗi đã biết**: Chưa có.

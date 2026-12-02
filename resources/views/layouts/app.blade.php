@@ -88,6 +88,18 @@
                         <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
                         <span x-show="sidebarOpen" class="truncate">Kế Hoạch Tài Chính</span>
                     </a>
+                    <a href="{{ route('cash-flow.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('cash-flow.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Dòng Tiền</span>
+                    </a>
+                    <a href="{{ route('forecast.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('forecast.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="line-chart" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Dự Báo Dòng Tiền</span>
+                    </a>
+                    <a href="{{ route('reports.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('reports.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="pie-chart" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Báo Cáo Thu Chi</span>
+                    </a>
                     <a href="{{ route('bills.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('bills.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
                         <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
                         <span x-show="sidebarOpen" class="truncate">Hóa Đơn</span>

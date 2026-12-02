@@ -17,8 +17,8 @@
 | **Phase 6** | Bills & Recurring Engine | `done` | 100% | Hoàn tất `P6-01..P6-02`: Hóa đơn nhiều lần thanh toán, liên kết giao dịch cũ, Recurring Engine idempotent xử lý ngày 28/29/30/31 (61/61 tests pass) |
 | **Phase 7** | Debts, Credit Cards & Installments | `done` | 100% | Hoàn tất `P7-01..P7-03`: Công nợ vay/cho vay tách gốc-lãi-phí, Thẻ tín dụng không nhân đôi chi phí, Trả góp bảo toàn 1đ (64/64 tests pass) |
 | **Phase 8** | Savings, Goals, Assets & Net Worth | `done` | 100% | Hoàn tất `P8-01..P8-02`: Quỹ tiết kiệm thực/ảo, Tài sản & Định giá lịch sử, Đầu tư Weighted Average Cost, Net Worth & Snapshot (69/69 tests pass) |
-| **Phase 9** | Cash Flow, Forecast & Reports | `in_progress` | 0% | Sẵn sàng bắt đầu `P9-01..P9-02` (Dòng tiền thực tế, Dự báo 7–365 ngày & Báo cáo tài chính) |
-| **Phase 10** | Notifications & Email Automation | `pending` | 0% | Chờ Phase 4, 6, 9 |
+| **Phase 9** | Cash Flow, Forecast & Reports | `done` | 100% | Hoàn tất `P9-01..P9-02`: `CashFlowService` loại trừ chuyển nội bộ, `ForecastService` 7–365 ngày theo 3 kịch bản chống đếm trùng, `ReportService` phát hiện bất thường (73/73 tests pass) |
+| **Phase 10** | Notifications & Email Automation | `in_progress` | 0% | Sẵn sàng bắt đầu `P10-01` (`outbox_messages`, `notification_deliveries`, Email 22h & Nhắc hạn) |
 | **Phase 11** | Import, Export, Reconciliation & Attachments | `pending` | 0% | Chờ Phase 3, 10 |
 | **Phase 12** | PWA & Mobile Audit | `pending` | 0% | Chờ Phase 11 |
 | **Phase 13** | Hardening & Acceptance Scenarios | `pending` | 0% | Chờ Phase 12 |

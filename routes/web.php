@@ -23,6 +23,9 @@ use App\Http\Controllers\FinancialPlanController;
 use App\Http\Controllers\InstallmentController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\RecurringRuleController;
+use App\Http\Controllers\Reports\CashFlowController;
+use App\Http\Controllers\Reports\ForecastController;
+use App\Http\Controllers\Reports\ReportController;
 use App\Http\Controllers\Savings\SavingController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TransactionController;
@@ -112,6 +115,10 @@ Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void 
 
     Route::get('/net-worth', [NetWorthController::class, 'index'])->name('net-worth.index');
     Route::post('/net-worth/snapshots', [NetWorthController::class, 'captureSnapshot'])->name('net-worth.snapshots.store');
+
+    Route::get('/cash-flow', [CashFlowController::class, 'index'])->name('cash-flow.index');
+    Route::get('/forecast', [ForecastController::class, 'index'])->name('forecast.index');
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
     Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');

@@ -40,6 +40,6 @@ Cung cấp hệ thống báo cáo tài chính đa chiều chính xác tuyệt đ
 - **Test cases**: `TC-RPT-01` (tổng drill-down từng danh mục khớp 100% biểu đồ Donut), `TC-RPT-02` (mẫu số = 0 không chia 0), `TC-RPT-03` (phát hiện subscription tăng giá 99k->149k và chi tiêu tăng >25%).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ query services, anomaly detector, controller, views và tests.
+- **Đã hoàn thành**: `report_snapshots`, `ReportService::incomeExpenseReport()` (thu chi ròng sau hoàn tiền, tỷ lệ tiết kiệm, cơ cấu danh mục, phát hiện bất thường), `ReportController`, `reports/index.blade.php` và `CashFlowForecastAndReportsTest`.
+- **Chưa hoàn thành**: Xuất file báo cáo CSV/XLSX/PDF (Phase 11).
 - **Lỗi đã biết**: Chưa có.
