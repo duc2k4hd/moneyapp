@@ -108,7 +108,7 @@
 ## Phase 12 — PWA & Mobile Polish
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P12-01 | Manifest, Service Worker & Mobile Audit | P11-03 | `manifest.webmanifest`, `sw.js` (chỉ cache static), `/offline`, kiểm tra iOS/Android/Desktop & Accessibility. | Không cache dữ liệu tài chính nhạy cảm; pass 10 viewport. | Browser E2E & Offline tests | `pending` | Trung bình | — |
+| P12-01 | Manifest, Service Worker & Mobile Audit | P11-03 | `manifest.webmanifest`, `sw.js` (chỉ cache static), `/offline`, kiểm tra iOS/Android/Desktop & Accessibility. | Không cache dữ liệu tài chính nhạy cảm; pass 10 viewport. | Browser E2E & Offline tests | `done` | Trung bình | Đã xong (`manifest.webmanifest`, `sw.js`, `/offline`, `PwaAndOfflineTest`) |
 
 ---
 

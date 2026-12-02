@@ -1,0 +1,20 @@
+{
+  "name": "Quản Lý Chi Tiêu & Dòng Tiền Cá Nhân Thông Minh | Money App",
+  "short_name": "Money App",
+  "description": "Hệ thống quản lý chi tiêu, thu nhập, tài sản, công nợ và dòng tiền cá nhân.",
+  "lang": "vi",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/assets/icons/moneyapp-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

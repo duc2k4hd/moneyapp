@@ -4,7 +4,12 @@ function renderMoneyAppIcons() {
     createIcons({ icons });
 }
 
-document.addEventListener('DOMContentLoaded', renderMoneyAppIcons);
+document.addEventListener('DOMContentLoaded', () => {
+    renderMoneyAppIcons();
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+});
 document.addEventListener('livewire:navigated', renderMoneyAppIcons);
 
 window.MoneyApp = {

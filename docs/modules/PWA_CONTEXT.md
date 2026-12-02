@@ -35,6 +35,6 @@ Biến Money App thành ứng dụng có thể cài đặt mượt mà trên mà
 - **Test cases**: `TC-PWA-01` (kiểm tra `CacheStorage` sau khi duyệt dashboard không chứa `/dashboard` hay JSON giao dịch), `TC-PWA-02` (ngắt mạng hiển thị `/offline` hoặc banner mất mạng), `TC-PWA-03` (manifest hợp lệ chuẩn installable).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Icons, manifest, service worker, `/offline` view và browser offline tests.
+- **Đã hoàn thành**: `public/manifest.webmanifest`, `public/assets/icons/moneyapp-icon.svg`, `public/sw.js` (network-only cho HTML tài chính, chỉ cache static), trang `/offline` có `noindex`, nhúng vào `layouts/app.blade.php` và `resources/js/app.js`, cùng `PwaAndOfflineTest`.
+- **Chưa hoàn thành**: Kiểm tra trực tiếp cài đặt trên thiết bị thật sau khi triển khai HTTPS production (Phase 14).
 - **Lỗi đã biết**: Chưa có.

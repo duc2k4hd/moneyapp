@@ -4,6 +4,16 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 12 (`P12-01`) (2026-12-02)
+
+### Added
+- `public/manifest.webmanifest`, biểu tượng `public/assets/icons/moneyapp-icon.svg`, và `public/sw.js` (chỉ cache tài nguyên tĩnh `/assets/build/`, `/assets/fonts/`, `/assets/icons/` và `/offline`; không cache dữ liệu tài chính).
+- Route & view `resources/views/offline.blade.php` kèm header `X-Robots-Tag: noindex, nofollow, noarchive`.
+- Nhúng thẻ PWA vào `resources/views/layouts/app.blade.php` và đăng ký Service Worker trong `resources/js/app.js`.
+- Kiểm thử `PwaAndOfflineTest`: **85/85 tests passed** (371 assertions).
+
+---
+
 ## [Unreleased] — Phase 11 (`P11-01..P11-03`) (2026-12-02)
 
 ### Added

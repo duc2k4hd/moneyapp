@@ -36,6 +36,10 @@ use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/offline', function () {
+    return view('offline');
+})->middleware('noindex')->name('offline');
+
 Route::get('/', function () {
     return Auth::check()
         ? redirect()->route('dashboard')
