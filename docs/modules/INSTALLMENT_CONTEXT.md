@@ -39,6 +39,6 @@ Theo dõi các kế hoạch mua sắm trả góp (điện thoại, máy tính, p
 - **Test cases**: `TC-INS-01` (chia 3 kỳ 10M không mất 1đ), `TC-INS-02` (thanh toán kỳ trả góp không tính lại chi phí gốc mua hàng), `TC-INS-03` (nhập lịch thủ công từ ngân hàng).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, generator `bcmath`, actions, UI và tests.
+- **Đã hoàn thành**: Migration & models (`Installment`, `InstallmentSchedule`, `InstallmentPayment`), `InstallmentService` (0% / cố định / dư nợ giảm dần, bảo toàn gốc 1đ), `InstallmentController`, view `installments/index`, và `DebtCreditAndInstallmentTest`.
+- **Chưa hoàn thành**: UI sửa tay lịch từng kỳ & tất toán sớm từ trang chi tiết.
 - **Lỗi đã biết**: Chưa có.

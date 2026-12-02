@@ -46,6 +46,6 @@ Theo dõi minh bạch hai chiều công nợ cá nhân (**Tôi đang nợ** và 
 - **Test cases**: `TC-DEB-01` (vay 10M, trả gốc 2M + lãi 200k -> Thu nhập 0, Chi phí 200k, Dư nợ 8M), `TC-DEB-02` (chặn trả gốc vượt dư nợ), `TC-DEB-03` (cho vay & thu hồi gốc + lãi).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, services, actions, UI và tests công nợ.
+- **Đã hoàn thành**: Enums, migration & models (`Debt`, `DebtPayment`), `DebtService` (giải ngân, trả/thu hồi nợ tách gốc-lãi-phí, xóa nợ), `DebtController`, view `debts/index`, và `DebtCreditAndInstallmentTest`.
+- **Chưa hoàn thành**: Nhắc nợ đến hạn qua Outbox Email (Phase 10).
 - **Lỗi đã biết**: Chưa có.

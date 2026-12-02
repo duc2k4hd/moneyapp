@@ -12,10 +12,13 @@ use App\Http\Controllers\BillController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CreditCardController;
 use App\Http\Controllers\DailyFinanceController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DebtController;
 use App\Http\Controllers\FinancialAccountController;
 use App\Http\Controllers\FinancialPlanController;
+use App\Http\Controllers\InstallmentController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\RecurringRuleController;
 use App\Http\Controllers\SettingsController;
@@ -79,6 +82,17 @@ Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void 
     Route::post('/recurring', [RecurringRuleController::class, 'store'])->name('recurring.store');
     Route::post('/recurring/occurrences/{occurrence}/confirm', [RecurringRuleController::class, 'confirmOccurrence'])->name('recurring.occurrences.confirm');
     Route::post('/recurring/occurrences/{occurrence}/skip', [RecurringRuleController::class, 'skipOccurrence'])->name('recurring.occurrences.skip');
+
+    Route::get('/debts', [DebtController::class, 'index'])->name('debts.index');
+    Route::post('/debts', [DebtController::class, 'store'])->name('debts.store');
+    Route::post('/debts/{debt}/payments', [DebtController::class, 'recordPayment'])->name('debts.payments.store');
+
+    Route::get('/credit-cards', [CreditCardController::class, 'index'])->name('credit-cards.index');
+    Route::post('/credit-cards', [CreditCardController::class, 'store'])->name('credit-cards.store');
+    Route::post('/credit-cards/{card}/pay', [CreditCardController::class, 'pay'])->name('credit-cards.pay');
+
+    Route::get('/installments', [InstallmentController::class, 'index'])->name('installments.index');
+    Route::post('/installments', [InstallmentController::class, 'store'])->name('installments.store');
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
     Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');

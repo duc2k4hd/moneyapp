@@ -67,9 +67,9 @@
 ## Phase 7 — Debts, Credit Cards & Installments
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P7-01 | Công nợ Vay & Cho vay | P3-02 | `debts`, `debt_schedules`, `debt_payments`, tách gốc/lãi/phí, chặn trả vượt gốc, gia hạn, xóa nợ. | Vay không tính thu nhập; trả gốc không tính chi phí. | Feature & Ledger tests | `pending` | Cao | — |
-| P7-02 | Thẻ tín dụng & Sao kê | P7-01 | `credit_cards`, `credit_statements`, mua thẻ, thanh toán thẻ, đối soát sao kê. | Hạn mức không vào tiền khả dụng; không tính chi phí 2 lần. | Feature & Acceptance scenario | `pending` | Cao | — |
-| P7-03 | Trả góp | P7-01 | `installments`, 0% / cố định / dư nợ giảm dần, nhập lịch thực tế từ ngân hàng, tất toán sớm. | Tổng lịch trả khớp 100% số tiền tài trợ (bảo toàn đồng). | Unit & Feature tests | `pending` | Trung bình | — |
+| P7-01 | Công nợ Vay & Cho vay | P3-02 | `debts`, `debt_schedules`, `debt_payments`, tách gốc/lãi/phí, chặn trả vượt gốc, gia hạn, xóa nợ. | Vay không tính thu nhập; trả gốc không tính chi phí. | Feature & Ledger tests | `done` | Cao | Đã hoàn tất `DebtService`, `DebtController` & UI |
+| P7-02 | Thẻ tín dụng & Sao kê | P7-01 | `credit_cards`, `credit_statements`, mua thẻ, thanh toán thẻ, đối soát sao kê. | Hạn mức không vào tiền khả dụng; không tính chi phí 2 lần. | Feature & Acceptance scenario | `done` | Cao | Đã hoàn tất `CreditCardService`, `CreditCardController` & UI |
+| P7-03 | Trả góp | P7-01 | `installments`, 0% / cố định / dư nợ giảm dần, nhập lịch thực tế từ ngân hàng, tất toán sớm. | Tổng lịch trả khớp 100% số tiền tài trợ (bảo toàn đồng). | Unit & Feature tests | `done` | Trung bình | Đã hoàn tất `InstallmentService`, `InstallmentController` & UI |
 
 ---
 

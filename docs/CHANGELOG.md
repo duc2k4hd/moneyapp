@@ -4,6 +4,15 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 7 (`P7-01..P7-03`) (2026-12-02)
+
+### Added
+- Enums `DebtDirection`, `DebtStatus`, `InterestMethod`.
+- Migration InnoDB `2026_12_02_000013` cho `debts`, `debt_schedules`, `debt_payments`, `credit_cards`, `credit_statements`, `installments`, `installment_schedules`, `installment_payments`.
+- `DebtService`, `CreditCardService`, `InstallmentService` (tách bạch gốc/lãi/phí, hạn mức thẻ không vào tiền khả dụng, trả góp bảo toàn 1đ ở kỳ cuối).
+- `DebtController`, `CreditCardController`, `InstallmentController`, views `debts/index`, `credit_cards/index`, `installments/index`.
+- Kiểm thử `DebtCreditAndInstallmentTest`: **64/64 tests passed** (249 assertions).
+
 ## [Unreleased] — Phase 6 (`P6-01..P6-02`) (2026-12-02)
 
 ### Added

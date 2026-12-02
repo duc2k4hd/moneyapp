@@ -99,6 +99,22 @@
                 </div>
 
                 <div>
+                    <p x-show="sidebarOpen" class="px-2 mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Tài Sản &amp; Công Nợ</p>
+                    <a href="{{ route('debts.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('debts.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="hand-coins" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Công Nợ</span>
+                    </a>
+                    <a href="{{ route('credit-cards.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('credit-cards.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="credit-card" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Thẻ Tín Dụng</span>
+                    </a>
+                    <a href="{{ route('installments.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('installments.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="calendar-clock" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Trả Góp</span>
+                    </a>
+                </div>
+
+                <div>
                     <p x-show="sidebarOpen" class="px-2 mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Hệ Thống</p>
                     <a href="{{ route('ledger.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('ledger.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
                         <i data-lucide="book-open-check" class="w-4 h-4 shrink-0"></i>

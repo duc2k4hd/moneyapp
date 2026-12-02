@@ -44,6 +44,6 @@ Quản lý toàn diện thẻ tín dụng (hạn mức, dư nợ hiện tại, k
 - **Test cases**: `TC-CC-01` (mua 500k + trả thẻ 500k: tổng chi phí = 500k, dư nợ = 0), `TC-CC-02` (hạn mức thẻ không cộng vào Tổng tiền khả dụng), `TC-CC-03` (hoàn tiền về thẻ làm giảm dư nợ và giảm chi phí ròng).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, services, actions, UI và tests thẻ tín dụng.
+- **Đã hoàn thành**: Migration & models (`CreditCard`, `CreditStatement`), `CreditCardService`, `CreditCardController`, view `credit_cards/index`, và `DebtCreditAndInstallmentTest`.
+- **Chưa hoàn thành**: Nhắc hạn sao kê qua Outbox Email (Phase 10).
 - **Lỗi đã biết**: Chưa có.

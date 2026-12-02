@@ -165,6 +165,6 @@ Hệ thống phải trả lời chính xác, truy xuất được đến từng 
 
 ## 7. Trạng Thái Hiện Tại
 
-- **Phase đang thực hiện**: `Phase 6 — Bills & Recurrence` (Đã hoàn thành 100%, sẵn sàng chuyển sang `Phase 7 — Debts & Credit`)
-- **Source code hiện tại**: Đã hoàn tất Foundation + Ledger Core + Ví Tiền + Danh Mục + Giao Dịch + Quick Add + Tài Chính Hàng Ngày + Lịch + Kế Hoạch + Ngân Sách + Hóa Đơn & Giao Dịch Định Kỳ (61/61 PHPUnit tests pass).
+- **Phase đang thực hiện**: `Phase 7 — Debts, Credit Cards & Installments` (Đã hoàn thành 100%, sẵn sàng chuyển sang `Phase 8 — Savings & Assets`)
+- **Source code hiện tại**: Đã hoàn tất Foundation + Ledger Core + Ví Tiền + Danh Mục + Giao Dịch + Quick Add + Tài Chính Hàng Ngày + Lịch + Kế Hoạch + Ngân Sách + Hóa Đơn & Định Kỳ + Công Nợ, Thẻ Tín Dụng & Trả Góp (64/64 PHPUnit tests pass).
 - **Trạng thái chi tiết**: Xem [PROGRESS.md](PROGRESS.md).
