@@ -151,15 +151,18 @@ final class ForecastService
         }
 
         // 5. Quy tắc định kỳ chưa sinh hóa đơn/occurrence
-        $existingOccurrences = RecurringOccurrence::where('user_id', $userId)
-            ->whereDate('scheduled_date', '>', $startDate)
-            ->whereDate('scheduled_date', '<=', $endDate)
-            ->get()
-            ->groupBy('recurring_rule_id');
-
         $rules = RecurringRule::where('user_id', $userId)
             ->where('status', RecurrenceStatus::Active)
             ->get();
+
+        $ruleIds = $rules->pluck('id')->all();
+        $existingOccurrences = $ruleIds === []
+            ? collect()
+            : RecurringOccurrence::whereIn('recurring_rule_id', $ruleIds)
+                ->whereDate('scheduled_date', '>', $startDate)
+                ->whereDate('scheduled_date', '<=', $endDate)
+                ->get()
+                ->groupBy('recurring_rule_id');
 
         foreach ($rules as $rule) {
             if (! in_array($rule->transaction_type, [TransactionType::Income, TransactionType::Expense], true)) {
