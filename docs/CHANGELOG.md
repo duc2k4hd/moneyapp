@@ -7,6 +7,7 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 ## [Unreleased] — Phase 14 (`P14-01`) (2026-12-02)
 
 ### Added
+- Màn hình Nhật Ký Kiểm Toán chỉ đọc (`AuditLogController`, `/audit-logs`, `audit_logs/index.blade.php`), kiểm thử `AuditLogPageTest` (**90/90 tests passed**, 402 assertions) và đồng bộ 100% 35/35 tài liệu module context.
 - Tối ưu hiệu năng frontend bằng lazy dynamic import cho `resources/js/charts.js` (tách riêng chunk `charts` 184 kB, chỉ tải trên trang có biểu đồ, giảm bundle chính xuống dưới 500 kB).
 - Xây dựng Tìm Kiếm Toàn Cục (`SearchController`, `/search`, `search/index.blade.php`) và kiểm thử `GlobalSearchTest` (**89/89 tests passed**, 399 assertions).
 - Tích hợp biểu đồ tương tác **Chart.js** (`resources/js/charts.js`): biểu đồ Donut Cơ cấu chi tiêu (`reports/index`), biểu đồ Đường Dự báo dòng tiền có đoạn cảnh báo đỏ khi âm số dư (`forecast/index`), và biểu đồ Đường Xu hướng Tài sản ròng (`net_worth/index`).

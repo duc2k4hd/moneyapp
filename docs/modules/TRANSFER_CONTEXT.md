@@ -39,6 +39,6 @@ Ghi nhận chính xác sự dịch chuyển tiền giữa các ví/tài khoản 
 - **Test cases**: `TC-TRF-01` (Rút ATM 2M + phí 5k: Bank giảm 2.005k, Cash tăng 2.000k, Expense tăng 5k, Income = 0), `TC-TRF-02` (chặn chuyển cùng ví).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Actions, UI tab chuyển tiền và tests.
+- **Đã hoàn thành**: Nghiệp vụ chuyển tiền nội bộ (`TransactionType::Transfer`, `SavingTransfer`) trong `TransactionLedgerMapper`, loại trừ chuyển nội bộ trong `CashFlowService`, tab chuyển tiền trên `QuickCreateTransaction` và tests.
+- **Chưa hoàn thành**: Không còn hạng mục cốt lõi.
 - **Lỗi đã biết**: Chưa có.

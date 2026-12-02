@@ -40,6 +40,6 @@ Tối ưu hóa tốc độ ghi nhận khoản chi hàng ngày (3–5 thao tác t
 - **Test cases**: `TC-EXP-01` (SafeMathParser tính đúng `35.000 + 20.000 = 55000` và từ chối code injection), `TC-EXP-02` (chọn thẻ tín dụng tự thành `credit_purchase`), `TC-EXP-03` (Quick Add mobile tạo đúng 1 giao dịch).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: `SafeMathParser`, Quick Add component, Expense controller/views.
+- **Đã hoàn thành**: `SafeMathParser` (không dùng `eval()`), Livewire `QuickCreateTransaction`, `CreateTransactionAction`, `TransactionLedgerMapper`, `TransactionController`, views và `QuickAddLivewireTest` / `TransactionManagementTest`.
+- **Chưa hoàn thành**: Không còn hạng mục cốt lõi.
 - **Lỗi đã biết**: Chưa có.

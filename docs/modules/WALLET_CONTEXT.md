@@ -38,6 +38,6 @@ Cung cấp giao diện chuyên biệt cho các tài khoản thanh khoản hàng 
 - **Test cases**: `TC-WAL-01` (tổng tiền ví khớp tổng `cash+bank+ewallet`), `TC-WAL-02` (chặn chi âm khi cấu hình cấm âm), `TC-WAL-03` (cảnh báo ngưỡng thấp khi số dư tụt dưới ngưỡng).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ controller, view và logic sắp xếp ví.
+- **Đã hoàn thành**: `FinancialAccountController`, `CreateFinancialAccountAction`, `UpdateFinancialAccountAction`, `ArchiveFinancialAccountAction`, `RestoreFinancialAccountAction`, số dư thực từ `account_balance_projections`, views `accounts/*` và `FinancialAccountTest`.
+- **Chưa hoàn thành**: Không còn hạng mục cốt lõi.
 - **Lỗi đã biết**: Chưa có.

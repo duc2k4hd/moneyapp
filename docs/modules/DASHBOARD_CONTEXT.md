@@ -43,6 +43,6 @@ Cung cấp cái nhìn toàn cảnh, trung thực và tức thời về tình hì
 - **Test cases**: `TC-DSH-01` (số liệu Dashboard khớp 100% Kịch bản mục 51), `TC-DSH-02` (click lát cắt Donut mở đúng danh sách giao dịch), `TC-DSH-03` (Privacy Mode ẩn tất cả số tiền).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có (chỉ có route `/` mặc định trả `welcome.blade.php`).
-- **Chưa hoàn thành**: Toàn bộ `DashboardController`, `DashboardSummaryService`, widgets và biểu đồ.
+- **Đã hoàn thành**: `DashboardController`, truy vấn số liệu thực từ Ledger & `account_balance_projections`, bật/tắt Privacy Mode, giao diện `dashboard.blade.php` responsive Desktop/Mobile và tests.
+- **Chưa hoàn thành**: Kéo thả tùy biến vị trí widget (tùy chọn mở rộng sau).
 - **Lỗi đã biết**: Chưa có.

@@ -38,6 +38,6 @@ Ghi lại đầy đủ dấu vết mọi thay đổi quan trọng trên dữ li�
 - **Test cases**: `TC-AUD-01` (sửa giao dịch `posted` ghi đủ snapshot cũ/mới vào `audit_logs`), `TC-AUD-02` (`PeriodLockGuard` chặn tạo/sửa/hủy trong kỳ khóa), `TC-AUD-03` (mở khóa kỳ yêu cầu re-auth + lý do).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, `PeriodLockGuard`, `AuditLogger`, UI và tests.
+- **Đã hoàn thành**: Bảng `audit_logs`, `AuditLog` model, `AuditLogger`, `AuditLogController` (`/audit-logs`), giao diện chỉ đọc `audit_logs/index.blade.php` có lọc hành động, và `AuditLogPageTest`.
+- **Chưa hoàn thành**: Khóa kỳ tự động nâng cao theo từng tháng (tùy chọn mở rộng sau).
 - **Lỗi đã biết**: Chưa có.

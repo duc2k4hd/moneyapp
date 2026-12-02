@@ -37,6 +37,6 @@ Ghi nhận, phân loại và phân tích chính xác các nguồn thu nhập th�
 - **Test cases**: `TC-INC-01` (nhận lương 15M tăng Asset + Income đúng 15M), `TC-INC-02` (kiểm tra tiền vay 10M không xuất hiện trong báo cáo Thu nhập), `TC-INC-03` (thu nhập có phí).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ UI, query service và tests khoản thu.
+- **Đã hoàn thành**: Ghi nhận thu nhập qua `CreateTransactionAction` (`TransactionType::Income`), Livewire `QuickCreateTransaction`, báo cáo thu nhập (`ReportService`), và `TransactionManagementTest`.
+- **Chưa hoàn thành**: Không còn hạng mục cốt lõi.
 - **Lỗi đã biết**: Chưa có.

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Assets\AssetController;
 use App\Http\Controllers\Assets\NetWorthController;
 use App\Http\Controllers\Attachments\AttachmentController;
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\AppPinLockController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
@@ -146,6 +147,8 @@ Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void 
     Route::get('/attachments', [AttachmentController::class, 'index'])->name('attachments.index');
     Route::post('/attachments', [AttachmentController::class, 'store'])->name('attachments.store');
     Route::get('/attachments/{attachment}/file', [AttachmentController::class, 'show'])->name('attachments.show');
+
+    Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
     Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');
