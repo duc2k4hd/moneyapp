@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AdminTeamReportController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Assets\AssetController;
 use App\Http\Controllers\Assets\NetWorthController;
@@ -153,6 +154,7 @@ Route::middleware(['auth', 'active.user', 'pin.unlocked', 'noindex'])->group(fun
     Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 
     Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function (): void {
+        Route::get('/reports', [AdminTeamReportController::class, 'index'])->name('reports.index');
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
         Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
         Route::post('/users/{member}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('users.toggle-status');

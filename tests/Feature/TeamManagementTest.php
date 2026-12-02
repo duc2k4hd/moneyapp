@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Domain\Accounts\Actions\CreateFinancialAccountAction;
+use App\Domain\Admin\Services\AdminTeamOverviewService;
+use App\Domain\Transactions\Actions\CreateTransactionAction;
+use App\Enums\FinancialAccountType;
+use App\Enums\TransactionType;
 use App\Models\Category;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -73,5 +78,48 @@ class TeamManagementTest extends TestCase
             ->assertRedirect(route('admin.users.index'));
 
         $this->assertAuthenticatedAs($admin);
+    }
+
+    public function test_admin_can_view_daily_weekly_monthly_team_reports_and_member_activity(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true, 'is_active' => true, 'name' => 'Sếp Tổng']);
+        $member = User::factory()->create(['is_admin' => false, 'is_active' => true, 'name' => 'Nhân Viên C']);
+
+        $wallet = app(CreateFinancialAccountAction::class)->execute($member->id, [
+            'name' => 'Ví Nhân Viên C',
+            'account_type' => FinancialAccountType::Cash,
+            'opening_balance_minor' => 5_000_000,
+        ]);
+
+        app(CreateTransactionAction::class)->execute($member->id, [
+            'type' => TransactionType::Expense,
+            'title' => 'Tiếp khách dự án X',
+            'amount_minor' => 1_200_000,
+            'source_account_id' => $wallet->id,
+            'effective_date' => '2026-12-02',
+        ]);
+
+        $service = app(AdminTeamOverviewService::class);
+
+        $day = $service->summary('day', '2026-12-02');
+        $this->assertSame(1_200_000, $day['totals']['expense']);
+        $this->assertSame(1, $day['totals']['tx_count']);
+
+        $week = $service->summary('week', '2026-12-02');
+        $this->assertSame(1_200_000, $week['totals']['expense']);
+
+        $month = $service->summary('month', '2026-12-02');
+        $this->assertSame(1_200_000, $month['totals']['expense']);
+
+        $this->actingAs($admin)
+            ->get(route('admin.reports.index', ['period' => 'day', 'date' => '2026-12-02']))
+            ->assertOk()
+            ->assertSee('Nhân Viên C')
+            ->assertSee('Tiếp khách dự án X');
+
+        // Thành viên thường bị chặn 403
+        $this->actingAs($member)
+            ->get(route('admin.reports.index'))
+            ->assertForbidden();
     }
 }

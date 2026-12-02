@@ -177,6 +177,10 @@
                         <span x-show="sidebarOpen" class="truncate">Nhật Ký Hệ Thống</span>
                     </a>
                     @if ($user?->is_admin)
+                        <a href="{{ route('admin.reports.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('admin.reports.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                            <i data-lucide="activity" class="w-4 h-4 shrink-0"></i>
+                            <span x-show="sidebarOpen" class="truncate">Báo Cáo Đội Nhóm</span>
+                        </a>
                         <a href="{{ route('admin.users.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('admin.users.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
                             <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
                             <span x-show="sidebarOpen" class="truncate">Quản Lý Đội Nhóm</span>
