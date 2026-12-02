@@ -43,6 +43,6 @@ Cung cấp hệ thống phân loại thu chi chuẩn mực Việt Nam hỗ trợ
 - **Test cases**: `TC-CAT-01` (chặn vòng lặp cha-con), `TC-CAT-02` (gộp danh mục cập nhật giao dịch & ngân sách và ghi audit), `TC-CAT-03` (chặn xóa danh mục đã dùng).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Migrations, models, seeder danh mục chuẩn VN, actions, UI.
+- **Đã hoàn thành**: Migration & Models (`Category`, `Tag`, `Payee`), `DefaultCategoriesService`, `ManageCategoryAction` (chống vòng lặp cha-con, gộp danh mục), `CategoryPolicy`, `CategoryController`, view `categories/index`, và `CategoryManagementTest`.
+- **Chưa hoàn thành**: UI quản lý riêng cho `tags` và `payees` (sẽ bổ sung khi mở rộng bộ lọc nâng cao).
 - **Lỗi đã biết**: Chưa có.

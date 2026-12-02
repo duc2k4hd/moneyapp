@@ -34,9 +34,9 @@
 ## Phase 3 — Transaction Management
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P3-01 | Danh mục đa cấp, Tags & Payees | P2-03 | Seeder danh mục VN, CRUD danh mục, chống vòng lặp cha-con, gộp danh mục, tags, payees. | Gộp danh mục giữ lịch sử & audit log. | Feature: hierarchy loop check, merge | `pending` | Trung bình | — |
-| P3-02 | Core Transactions, Split, Edit/Void | P2-02, P3-01 | Thu, Chi, Transfer, Refund, Split Transaction, Draft/Pending/Posted/Voided, Optimistic Locking. | Kịch bản 10 giao dịch mục 51 pass 100% đến 1đ; sửa/hủy qua đảo bút toán. | Unit, Feature, Integration (Split, Edit, Void) | `pending` | Rất cao | Trái tim nghiệp vụ |
-| P3-03 | Quick Add Mobile & Desktop | P3-02 | Giao diện Quick Add bàn phím số + SafeMathParser + Danh sách lọc/tìm kiếm + Detail Drawer. | Nhập 1 khoản chi trong 3–5 chạm, chống double-click Lưu. | Browser: mobile quick add, drawer, filter | `pending` | Cao | Tối ưu UX di động |
+| P3-01 | Danh mục đa cấp, Tags & Payees | P2-03 | Seeder danh mục VN, CRUD danh mục, chống vòng lặp cha-con, gộp danh mục, tags, payees. | Gộp danh mục giữ lịch sử & audit log. | Feature: hierarchy loop check, merge | `done` | Trung bình | Đã hoàn tất `DefaultCategoriesService`, `ManageCategoryAction`, `CategoryController` & UI |
+| P3-02 | Core Transactions, Split, Edit/Void | P2-02, P3-01 | Thu, Chi, Transfer, Refund, Split Transaction, Draft/Pending/Posted/Voided, Optimistic Locking. | Kịch bản 10 giao dịch mục 51 pass 100% đến 1đ; sửa/hủy qua đảo bút toán. | Unit, Feature, Integration (Split, Edit, Void) | `done` | Rất cao | Đã hoàn tất `TransactionLedgerMapper`, Actions, Policy & Feature Tests |
+| P3-03 | Quick Add Mobile & Desktop | P3-02 | Giao diện Quick Add bàn phím số + SafeMathParser + Danh sách lọc/tìm kiếm + Detail Drawer. | Nhập 1 khoản chi trong 3–5 chạm, chống double-click Lưu. | Browser: mobile quick add, drawer, filter | `done` | Cao | Đã hoàn tất Livewire `QuickCreateTransaction`, `transactions/index`, Dashboard KPI thực tế |
 
 ---
 

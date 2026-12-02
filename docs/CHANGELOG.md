@@ -4,6 +4,16 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 3 (`P3-01..P3-03`) (2026-12-02)
+
+### Added
+- Enums: `TransactionType` (15 loại), `TransactionStatus`, `ReconciliationStatus`, `CashFlowGroup`, `CategoryType`, `ExpenseNature`.
+- Migrations InnoDB cho `categories`, `tags`, `payees`, `transactions`, `transaction_splits`, `transaction_tags`, `transaction_links`.
+- `DefaultCategoriesService` (bộ danh mục Thu/Chi chuẩn Việt Nam), `ManageCategoryAction` (chống vòng lặp cha-con, gộp danh mục bảo toàn lịch sử).
+- `TransactionLedgerMapper`, `CreateTransactionAction`, `UpdateTransactionAction`, `VoidTransactionAction`, `CreateRefundAction`, `CategoryPolicy`, `TransactionPolicy`.
+- `CategoryController`, `TransactionController`, Livewire `QuickCreateTransaction` (bàn phím số mobile + `SafeMathParser` + idempotency), Dashboard đọc số liệu thực từ Ledger.
+- Kiểm thử `CategoryManagementTest`, `TransactionManagementTest`, `QuickAddLivewireTest`: **53/53 tests passed** (185 assertions).
+
 ## [Unreleased] — Phase 2 (`P2-01..P2-03`) (2026-12-02)
 
 ### Added

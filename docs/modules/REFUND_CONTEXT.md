@@ -39,6 +39,6 @@ Ghi nhận các khoản hoàn tiền thực tế phát sinh sau giao dịch mua 
 - **Test cases**: `TC-REF-01` (hoàn 50k cho khoản ăn 100k -> Tiền mặt +50k, Chi phí ròng ăn uống = 50k, Thu nhập = 0), `TC-REF-02` (chặn hoàn 120k cho khoản chi 100k).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Service, Action, UI và tests hoàn tiền.
+- **Đã hoàn thành**: `CreateRefundAction`, mapping `TransactionLedgerMapper::mapRefund`, endpoint `transactions.refund`, kiểm tra tổng hoàn không vượt gốc, và kiểm thử `test_refund_reduces_net_expense_and_blocks_over_refund`.
+- **Chưa hoàn thành**: Modal nhập hoàn tiền trực tiếp từ Detail Drawer (sẽ bổ sung cùng Drawer chi tiết).
 - **Lỗi đã biết**: Chưa có.

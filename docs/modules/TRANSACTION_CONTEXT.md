@@ -43,6 +43,6 @@ Quản lý toàn bộ vòng đời giao dịch tài chính cá nhân (15 loại 
 - **Test cases**: `TC-TRX-01` đến `TC-TRX-03`, `TC-IDM-01`, `TC-CON-01`, `TC-TIM-01`.
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, models, actions, Livewire components và tests.
+- **Đã hoàn thành**: Migration & Models (`Transaction`, `TransactionSplit`), `TransactionLedgerMapper`, `CreateTransactionAction`, `UpdateTransactionAction`, `VoidTransactionAction`, `TransactionPolicy`, `TransactionController`, Livewire `QuickCreateTransaction`, views `transactions/*`, và `TransactionManagementTest` + `QuickAddLivewireTest`.
+- **Chưa hoàn thành**: Right Detail Drawer tương tác sửa/split đầy đủ từ trang danh sách (hiện đã có bộ lọc server-side và nút hủy qua reversal).
 - **Lỗi đã biết**: Chưa có.

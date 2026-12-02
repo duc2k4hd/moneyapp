@@ -8,10 +8,12 @@ use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinancialAccountController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -56,6 +58,17 @@ Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void 
 
     Route::get('/ledger', [LedgerController::class, 'index'])->name('ledger.index');
     Route::post('/ledger/rebuild-projections', [LedgerController::class, 'rebuildProjections'])->name('ledger.rebuild');
+
+    Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+    Route::patch('/categories/{category}', [CategoryController::class, 'update'])->name('categories.update');
+    Route::post('/categories/{category}/merge', [CategoryController::class, 'merge'])->name('categories.merge');
+
+    Route::get('/transactions/quick-add', [TransactionController::class, 'quickAdd'])->name('transactions.quick-add');
+    Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
+    Route::post('/transactions', [TransactionController::class, 'store'])->name('transactions.store');
+    Route::post('/transactions/{transaction}/void', [TransactionController::class, 'void'])->name('transactions.void');
+    Route::post('/transactions/{transaction}/refund', [TransactionController::class, 'refund'])->name('transactions.refund');
 
     Route::get('/settings/{section?}', [SettingsController::class, 'index'])->name('settings.index');
     Route::patch('/settings/account/profile', [SettingsController::class, 'updateProfile'])->name('settings.profile.update');

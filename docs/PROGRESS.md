@@ -11,8 +11,8 @@
 | **Phase 0** | Phân Tích Và Thiết Kế | `done` | 100% | Hoàn tất 59 tài liệu: `AGENTS.md`, `README.md`, 22 `/docs/*.md`, 35 `/docs/modules/*_CONTEXT.md` |
 | **Phase 1** | Foundation (Auth, Settings, Shell, UI Kit) | `done` | 100% | Hoàn tất `P1-01..P1-04`: Livewire 4.4, Vite `public/assets/build`, Auth + 2FA TOTP + App PIN, Settings 5 tab, Shell Desktop/Mobile |
 | **Phase 2** | Financial Core (Ledger, Accounts, Projection) | `done` | 100% | Hoàn tất `P2-01..P2-03`: Schema InnoDB + CHECK constraints, `LedgerPostingService`, `LedgerIntegrityService`, `IdempotencyService`, Ví Tiền & Sổ Cái UI, nghiệm thu mục 51 (45/45 tests pass) |
-| **Phase 3** | Transaction Management & Quick Add | `in_progress` | 0% | Sẵn sàng bắt đầu `P3-01` (Danh mục đa cấp, Tags, Payees, Core Transactions & Quick Add) |
-| **Phase 4** | Daily Finance & Calendar Cơ Bản | `pending` | 0% | Chờ Phase 3 |
+| **Phase 3** | Transaction Management & Quick Add | `done` | 100% | Hoàn tất `P3-01..P3-03`: Danh mục VN đa cấp + gộp danh mục, Core Transactions (15 loại, Split, Edit/Void qua đảo bút toán, Refund), Livewire Quick Add Mobile, Dashboard KPI thực tế từ Ledger |
+| **Phase 4** | Daily Finance & Calendar Cơ Bản | `in_progress` | 0% | Sẵn sàng bắt đầu `P4-01` (Quản lý tài chính hàng ngày & Lịch tài chính) |
 | **Phase 5** | Financial Planning & Budgets | `pending` | 0% | Chờ Phase 3 |
 | **Phase 6** | Bills & Recurring Engine | `pending` | 0% | Chờ Phase 3 |
 | **Phase 7** | Debts, Credit Cards & Installments | `pending` | 0% | Chờ Phase 3 |
