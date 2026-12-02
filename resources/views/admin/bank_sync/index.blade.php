@@ -15,11 +15,20 @@
                     @csrf
                     <div>
                         <label class="block text-xs font-medium text-[#475569] mb-1">Chọn Ví (kèm chủ tài khoản)</label>
-                        <select name="financial_account_id" required class="w-full px-3 py-2 text-sm border border-[#E2E8F0] rounded-[8px] bg-white">
-                            @foreach ($accounts as $acc)
-                                <option value="{{ $acc->id }}">{{ $acc->user?->name }} — {{ $acc->name }}</option>
-                            @endforeach
-                        </select>
+                        @if ($accounts->isEmpty())
+                            <div class="p-3 rounded-[8px] bg-[#FEF3C7] border border-[#FDE68A] text-xs text-[#92400E] space-y-2">
+                                <p>Chưa có ví / tài khoản ngân hàng nào trong hệ thống. Hãy tạo ví MBBank trước khi gắn Google Sheet.</p>
+                                <a href="{{ route('accounts.create') }}" class="inline-block px-3 py-1.5 font-medium bg-[#2563EB] text-white rounded-[6px] hover:bg-[#1D4ED8]">
+                                    + Tạo Ví Ngân Hàng Ngay
+                                </a>
+                            </div>
+                        @else
+                            <select name="financial_account_id" required class="w-full px-3 py-2 text-sm border border-[#E2E8F0] rounded-[8px] bg-white">
+                                @foreach ($accounts as $acc)
+                                    <option value="{{ $acc->id }}">{{ $acc->user?->name }} — {{ $acc->name }}</option>
+                                @endforeach
+                            </select>
+                        @endif
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
