@@ -56,6 +56,21 @@
             </div>
         </div>
 
+        @if (count($forecast['series']) > 0)
+            @php
+                $forecastPayload = [
+                    'labels' => array_map(fn ($r) => \Carbon\Carbon::parse($r['date'])->format('d/m'), $forecast['series']),
+                    'values' => array_column($forecast['series'], 'balance'),
+                ];
+            @endphp
+            <div class="bg-white border border-[#E2E8F0] rounded-[12px] p-5 shadow-xs">
+                <h2 class="text-base font-semibold text-[#0F172A] mb-3">Biểu Đồ Dự Báo Số Dư ({{ $forecast['days'] }} ngày)</h2>
+                <div class="h-64 privacy-sensitive">
+                    <canvas data-moneyapp-chart="forecast-line" data-chart-payload='@json($forecastPayload)'></canvas>
+                </div>
+            </div>
+        @endif
+
         <div class="bg-white border border-[#E2E8F0] rounded-[12px] p-5 shadow-xs">
             <h2 class="text-base font-semibold text-[#0F172A] mb-4">Các Khoản Dự Kiến Sắp Tới</h2>
             <div class="divide-y divide-[#F1F5F9]">

@@ -7,6 +7,7 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 ## [Unreleased] — Phase 14 (`P14-01`) (2026-12-02)
 
 ### Added
+- Tích hợp biểu đồ tương tác **Chart.js** (`resources/js/charts.js`): biểu đồ Donut Cơ cấu chi tiêu (`reports/index`), biểu đồ Đường Dự báo dòng tiền có đoạn cảnh báo đỏ khi âm số dư (`forecast/index`), và biểu đồ Đường Xu hướng Tài sản ròng (`net_worth/index`).
 - Lệnh `moneyapp:production-check` kiểm tra tự động `APP_KEY`, kết nối DB, Vite/PWA assets, phát hiện symlink cấm `public/storage/protected`, quyền ghi storage/cache và toàn vẹn Sổ Cái Kép.
 - Gói cấu hình triển khai production: `deploy/nginx-moneyapp.conf`, `deploy/supervisor-moneyapp-worker.conf`, `deploy/deploy.sh`.
 - Kiểm thử toàn bộ hệ thống: **88/88 tests passed** (395 assertions) và `moneyapp:production-check` đạt 100%.

@@ -52,6 +52,22 @@
             </div>
         </div>
 
+        @if ($snapshots->count() > 0)
+            @php
+                $orderedSnaps = $snapshots->sortBy('snapshot_date')->values();
+                $nwPayload = [
+                    'labels' => $orderedSnaps->map(fn ($s) => $s->snapshot_date->format('d/m/Y'))->all(),
+                    'values' => $orderedSnaps->map(fn ($s) => (int) $s->net_worth)->all(),
+                ];
+            @endphp
+            <div class="bg-white border border-[#E2E8F0] rounded-[12px] p-5 shadow-xs">
+                <h2 class="text-base font-semibold text-[#0F172A] mb-3">Biểu Đồ Xu Hướng Tài Sản Ròng</h2>
+                <div class="h-60 privacy-sensitive">
+                    <canvas data-moneyapp-chart="net-worth-line" data-chart-payload='@json($nwPayload)'></canvas>
+                </div>
+            </div>
+        @endif
+
         <div class="bg-white border border-[#E2E8F0] rounded-[12px] p-5 shadow-xs">
             <h2 class="text-base font-semibold text-[#0F172A] mb-4">Lịch Sử Snapshot Tài Sản Ròng</h2>
             <div class="overflow-x-auto">

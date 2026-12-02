@@ -1,16 +1,22 @@
 import { createIcons, icons } from 'lucide';
+import { renderMoneyAppCharts } from './charts';
 
 function renderMoneyAppIcons() {
     createIcons({ icons });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function bootMoneyAppUi() {
     renderMoneyAppIcons();
+    renderMoneyAppCharts();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    bootMoneyAppUi();
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
 });
-document.addEventListener('livewire:navigated', renderMoneyAppIcons);
+document.addEventListener('livewire:navigated', bootMoneyAppUi);
 
 window.MoneyApp = {
     refreshIcons: renderMoneyAppIcons,

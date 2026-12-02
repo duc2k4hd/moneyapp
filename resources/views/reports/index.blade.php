@@ -42,8 +42,19 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div class="bg-white border border-[#E2E8F0] rounded-[12px] p-5 shadow-xs">
-                <h2 class="text-base font-semibold text-[#0F172A] mb-4">Cơ Cấu Chi Tiêu Theo Danh Mục</h2>
+            <div class="bg-white border border-[#E2E8F0] rounded-[12px] p-5 shadow-xs space-y-5">
+                <h2 class="text-base font-semibold text-[#0F172A]">Cơ Cấu Chi Tiêu Theo Danh Mục</h2>
+                @if (count($report['expense_by_category']) > 0)
+                    @php
+                        $donutPayload = [
+                            'labels' => array_column($report['expense_by_category'], 'category_name'),
+                            'values' => array_column($report['expense_by_category'], 'total_amount'),
+                        ];
+                    @endphp
+                    <div class="h-60 privacy-sensitive">
+                        <canvas data-moneyapp-chart="expense-donut" data-chart-payload='@json($donutPayload)'></canvas>
+                    </div>
+                @endif
                 <div class="space-y-3">
                     @forelse ($report['expense_by_category'] as $cat)
                         @php
