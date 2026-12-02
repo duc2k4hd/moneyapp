@@ -4,6 +4,15 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 6 (`P6-01..P6-02`) (2026-12-02)
+
+### Added
+- Enums `BillStatus`, `RecurrenceFrequency`, `RecurrenceStatus`, `OccurrenceStatus`.
+- Migration InnoDB `2026_12_02_000012` cho `recurring_rules`, `bills`, `bill_payments`, `recurring_occurrences` (`UNIQUE(recurring_rule_id, scheduled_date)`).
+- `RecurrenceDateCalculator` (xử lý chuẩn ngày 31 qua tháng 2 nhuận/thường), `RecurringEngineService`, `BillService`, `GenerateRecurringOccurrencesCommand`.
+- `BillController`, `RecurringRuleController`, views `bills/index` & `recurring/index`.
+- Kiểm thử `BillsAndRecurringTest`: **61/61 tests passed** (231 assertions).
+
 ## [Unreleased] — Phase 5 (`P5-01..P5-02`) (2026-12-02)
 
 ### Added

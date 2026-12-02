@@ -59,8 +59,8 @@
 ## Phase 6 — Bills & Recurrence
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P6-01 | Hóa đơn & Thanh toán nhiều lần | P3-02 | `bills`, `bill_payments`, trạng thái `overdue` suy ra động, liên kết giao dịch có sẵn. | Không tạo giao dịch trùng; không tự sửa `due_date`. | Feature: partial pay, link existing tx | `pending` | Cao | — |
-| P6-02 | Giao dịch định kỳ & Scheduler | P6-01 | `recurring_rules`, `recurring_occurrences` (`UNIQUE`), xử lý tháng 28/29/30/31, sửa kỳ hiện tại/tương lai, Command `moneyapp:generate-recurring-occurrences`. | Server downtime chạy lại không tạo trùng occurrence; không sửa giao dịch đã posted. | Unit & Feature: leap year, idempotent cron | `pending` | Cao | — |
+| P6-01 | Hóa đơn & Thanh toán nhiều lần | P3-02 | `bills`, `bill_payments`, trạng thái `overdue` suy ra động, liên kết giao dịch có sẵn. | Không tạo giao dịch trùng; không tự sửa `due_date`. | Feature: partial pay, link existing tx | `done` | Cao | Đã hoàn tất `BillService`, `BillController` & UI |
+| P6-02 | Giao dịch định kỳ & Scheduler | P6-01 | `recurring_rules`, `recurring_occurrences` (`UNIQUE`), xử lý tháng 28/29/30/31, sửa kỳ hiện tại/tương lai, Command `moneyapp:generate-recurring-occurrences`. | Server downtime chạy lại không tạo trùng occurrence; không sửa giao dịch đã posted. | Unit & Feature: leap year, idempotent cron | `done` | Cao | Đã hoàn tất `RecurrenceDateCalculator`, `RecurringEngineService`, CLI Command & Tests |
 
 ---
 

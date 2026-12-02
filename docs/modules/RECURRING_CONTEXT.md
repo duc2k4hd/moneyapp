@@ -41,6 +41,6 @@ Tự động hóa việc theo dõi và nhắc nhở các giao dịch lặp lại
 - **Test cases**: `TC-REC-01` (chu kỳ ngày 31 qua tháng 2 nhuận/thường rồi về tháng 3), `TC-REC-02` (idempotent khi chạy `generate-recurring-occurrences` 2 lần liên tiếp), `TC-REC-03` (sửa rule không sửa giao dịch đã posted).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, `RecurrenceDateCalculator`, Commands, UI và tests.
+- **Đã hoàn thành**: Enums, migration & models (`RecurringRule`, `RecurringOccurrence`), `RecurrenceDateCalculator`, `RecurringEngineService`, `GenerateRecurringOccurrencesCommand`, `RecurringRuleController`, view `recurring/index`, và `BillsAndRecurringTest`.
+- **Chưa hoàn thành**: Chỉnh sửa chuỗi tương lai tách rule mới và đăng ký lịch cron chạy tự động trong `routes/console.php` (sẽ gom đăng ký toàn bộ scheduler ở Phase 10).
 - **Lỗi đã biết**: Chưa có.

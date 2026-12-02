@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\BillController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\CategoryController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FinancialAccountController;
 use App\Http\Controllers\FinancialPlanController;
 use App\Http\Controllers\LedgerController;
+use App\Http\Controllers\RecurringRuleController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Auth;
@@ -68,6 +70,15 @@ Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void 
     Route::get('/plans', [FinancialPlanController::class, 'index'])->name('plans.index');
     Route::post('/plans', [FinancialPlanController::class, 'store'])->name('plans.store');
     Route::post('/plans/{plan}/items', [FinancialPlanController::class, 'storeItem'])->name('plans.items.store');
+
+    Route::get('/bills', [BillController::class, 'index'])->name('bills.index');
+    Route::post('/bills', [BillController::class, 'store'])->name('bills.store');
+    Route::post('/bills/{bill}/pay', [BillController::class, 'pay'])->name('bills.pay');
+
+    Route::get('/recurring', [RecurringRuleController::class, 'index'])->name('recurring.index');
+    Route::post('/recurring', [RecurringRuleController::class, 'store'])->name('recurring.store');
+    Route::post('/recurring/occurrences/{occurrence}/confirm', [RecurringRuleController::class, 'confirmOccurrence'])->name('recurring.occurrences.confirm');
+    Route::post('/recurring/occurrences/{occurrence}/skip', [RecurringRuleController::class, 'skipOccurrence'])->name('recurring.occurrences.skip');
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
     Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');

@@ -88,6 +88,14 @@
                         <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
                         <span x-show="sidebarOpen" class="truncate">Kế Hoạch Tài Chính</span>
                     </a>
+                    <a href="{{ route('bills.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('bills.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Hóa Đơn</span>
+                    </a>
+                    <a href="{{ route('recurring.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('recurring.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="repeat" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Giao Dịch Định Kỳ</span>
+                    </a>
                 </div>
 
                 <div>

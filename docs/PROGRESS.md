@@ -14,8 +14,8 @@
 | **Phase 3** | Transaction Management & Quick Add | `done` | 100% | Hoàn tất `P3-01..P3-03`: Danh mục VN đa cấp + gộp danh mục, Core Transactions (15 loại, Split, Edit/Void qua đảo bút toán, Refund), Livewire Quick Add Mobile, Dashboard KPI thực tế từ Ledger |
 | **Phase 4** | Daily Finance & Calendar Cơ Bản | `done` | 100% | Hoàn tất `P4-01..P4-02`: `daily_finance_reviews`, xác nhận ngày không phát sinh, tự chuyển `needs_review`, Lịch tháng & Agenda mobile (56/56 tests pass) |
 | **Phase 5** | Financial Planning & Budgets | `done` | 100% | Hoàn tất `P5-01..P5-02`: Kế hoạch tài chính (clone, carry-over, so sánh thực tế), Ngân sách (hạn mức 0, cảnh báo chống trùng, rollover) (58/58 tests pass) |
-| **Phase 6** | Bills & Recurring Engine | `in_progress` | 0% | Sẵn sàng bắt đầu `P6-01..P6-02` (Hóa đơn & Giao dịch định kỳ) |
-| **Phase 7** | Debts, Credit Cards & Installments | `pending` | 0% | Chờ Phase 3 |
+| **Phase 6** | Bills & Recurring Engine | `done` | 100% | Hoàn tất `P6-01..P6-02`: Hóa đơn nhiều lần thanh toán, liên kết giao dịch cũ, Recurring Engine idempotent xử lý ngày 28/29/30/31 (61/61 tests pass) |
+| **Phase 7** | Debts, Credit Cards & Installments | `in_progress` | 0% | Sẵn sàng bắt đầu `P7-01..P7-03` (Công nợ, Thẻ tín dụng & Trả góp) |
 | **Phase 8** | Savings, Goals, Assets & Net Worth | `pending` | 0% | Chờ Phase 3 |
 | **Phase 9** | Cash Flow, Forecast & Reports | `pending` | 0% | Chờ Phase 6, 7, 8 |
 | **Phase 10** | Notifications & Email Automation | `pending` | 0% | Chờ Phase 4, 6, 9 |

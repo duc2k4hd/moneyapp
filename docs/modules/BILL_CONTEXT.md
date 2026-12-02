@@ -43,6 +43,6 @@ Quản lý tập trung toàn bộ các hóa đơn và nghĩa vụ thanh toán (�
 - **Test cases**: `TC-BIL-01` (thanh toán 2 đợt chuyển `unpaid -> partial -> paid`), `TC-BIL-02` (liên kết giao dịch cũ không tạo giao dịch trùng), `TC-BIL-03` (trạng thái `overdue` suy ra chính xác mà không sửa `due_date`).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, actions, commands, UI và tests.
+- **Đã hoàn thành**: `BillStatus`, migration & models (`Bill`, `BillPayment`), `BillService` (thanh toán nhiều lần, liên kết giao dịch thủ công, suy ra `overdue`), `BillController`, view `bills/index`, và `BillsAndRecurringTest`.
+- **Chưa hoàn thành**: Nhắc nhở hóa đơn qua Outbox Email (Phase 10).
 - **Lỗi đã biết**: Chưa có.
