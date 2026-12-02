@@ -26,6 +26,8 @@ use Illuminate\Notifications\Notifiable;
     'pin_locked_until',
     'last_login_at',
     'is_admin',
+    'is_active',
+    'managed_by_admin_id',
 ])]
 #[Hidden([
     'password',
@@ -38,6 +40,11 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    /** @var array<string, mixed> */
+    protected $attributes = [
+        'is_active' => true,
+    ];
 
     protected function casts(): array
     {
@@ -52,6 +59,7 @@ class User extends Authenticatable
             'pin_locked_until' => 'datetime',
             'last_login_at' => 'datetime',
             'is_admin' => 'boolean',
+            'is_active' => 'boolean',
         ];
     }
 

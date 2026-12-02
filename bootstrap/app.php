@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\EnsureAppPinUnlockedMiddleware;
+use App\Http\Middleware\EnsureUserIsActiveMiddleware;
+use App\Http\Middleware\EnsureUserIsAdminMiddleware;
 use App\Http\Middleware\NoIndexPrivatePagesMiddleware;
 use App\Http\Middleware\SecurityHeadersMiddleware;
 use Illuminate\Foundation\Application;
@@ -20,6 +22,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'noindex' => NoIndexPrivatePagesMiddleware::class,
             'pin.unlocked' => EnsureAppPinUnlockedMiddleware::class,
+            'admin' => EnsureUserIsAdminMiddleware::class,
+            'active.user' => EnsureUserIsActiveMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

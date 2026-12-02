@@ -7,6 +7,7 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 ## [Unreleased] — Phase 14 (`P14-01`) (2026-12-02)
 
 ### Added
+- Triển khai quản lý đội nhóm **Mô hình 1** (1 Admin toàn quyền + nhiều thành viên có dữ liệu tài chính cô lập theo `user_id`): migration `2026_12_02_000019` (`is_active`, `managed_by_admin_id`), middleware `admin` & `active.user`, `AdminUserController` (`/admin/users`: tạo thành viên, khóa/mở khóa, đặt lại mật khẩu, chế độ Giám sát Impersonation có banner thoát 1 chạm), mở rộng `AuditLogController` lọc theo thành viên, và `TeamManagementTest` (**93/93 tests passed**, 426 assertions).
 - Màn hình Nhật Ký Kiểm Toán chỉ đọc (`AuditLogController`, `/audit-logs`, `audit_logs/index.blade.php`), kiểm thử `AuditLogPageTest` (**90/90 tests passed**, 402 assertions) và đồng bộ 100% 35/35 tài liệu module context.
 - Tối ưu hiệu năng frontend bằng lazy dynamic import cho `resources/js/charts.js` (tách riêng chunk `charts` 184 kB, chỉ tải trên trang có biểu đồ, giảm bundle chính xuống dưới 500 kB).
 - Xây dựng Tìm Kiếm Toàn Cục (`SearchController`, `/search`, `search/index.blade.php`) và kiểm thử `GlobalSearchTest` (**89/89 tests passed**, 399 assertions).

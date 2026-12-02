@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Assets\AssetController;
 use App\Http\Controllers\Assets\NetWorthController;
 use App\Http\Controllers\Attachments\AttachmentController;
@@ -71,9 +72,10 @@ Route::middleware(['auth', 'noindex'])->group(function (): void {
     Route::get('/lock-screen', [AppPinLockController::class, 'show'])->name('app.lock');
     Route::post('/lock-screen', [AppPinLockController::class, 'lock'])->name('app.lock.trigger');
     Route::post('/unlock-screen', [AppPinLockController::class, 'unlock'])->name('app.unlock');
+    Route::post('/admin/leave-impersonation', [AdminUserController::class, 'leaveImpersonation'])->name('admin.leave-impersonation');
 });
 
-Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void {
+Route::middleware(['auth', 'active.user', 'pin.unlocked', 'noindex'])->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/dashboard/privacy-toggle', [DashboardController::class, 'togglePrivacy'])->name('dashboard.privacy-toggle');
     Route::get('/search', [SearchController::class, 'index'])->name('search.index');
@@ -149,6 +151,14 @@ Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void 
     Route::get('/attachments/{attachment}/file', [AttachmentController::class, 'show'])->name('attachments.show');
 
     Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
+
+    Route::middleware(['admin'])->prefix('admin')->name('admin.')->group(function (): void {
+        Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+        Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
+        Route::post('/users/{member}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('users.toggle-status');
+        Route::post('/users/{member}/reset-password', [AdminUserController::class, 'resetPassword'])->name('users.reset-password');
+        Route::post('/users/{member}/impersonate', [AdminUserController::class, 'impersonate'])->name('users.impersonate');
+    });
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
     Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');

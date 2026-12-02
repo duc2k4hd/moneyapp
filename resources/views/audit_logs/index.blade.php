@@ -5,7 +5,15 @@
                 <h1 class="text-xl font-bold text-[#0F172A]">Nhật Ký Kiểm Toán &amp; Bảo Mật (Audit Logs)</h1>
                 <p class="text-sm text-[#64748B]">Lưu vết chỉ đọc mọi thao tác bảo mật và biến động dữ liệu tài chính quan trọng.</p>
             </div>
-            <form method="GET" action="{{ route('audit-logs.index') }}" class="flex items-center gap-2">
+            <form method="GET" action="{{ route('audit-logs.index') }}" class="flex flex-wrap items-center gap-2">
+                @if (auth()->user()?->is_admin && $members->isNotEmpty())
+                    <select name="user_id" class="px-3 py-2 text-sm bg-white border border-[#E2E8F0] rounded-[8px]">
+                        <option value="">Tất cả thành viên</option>
+                        @foreach ($members as $m)
+                            <option value="{{ $m->id }}" @selected((string) $selectedMemberId === (string) $m->id)>{{ $m->name }}</option>
+                        @endforeach
+                    </select>
+                @endif
                 <input type="text" name="action" value="{{ $actionFilter }}" placeholder="Lọc theo hành động..."
                        class="px-3 py-2 text-sm bg-white border border-[#E2E8F0] rounded-[8px]">
                 <button type="submit" class="px-4 py-2 text-sm font-medium bg-[#2563EB] hover:bg-[#1D4ED8] text-white rounded-[8px]">
