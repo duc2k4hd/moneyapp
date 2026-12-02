@@ -22,6 +22,7 @@ use App\Models\User;
 use App\Services\MoneyFormatter;
 use App\Services\PageTitleHelper;
 use App\Services\SafeMathParser;
+use App\Services\SystemSettingsService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -131,6 +132,12 @@ class TransactionController extends Controller
     public function update(Request $request, Transaction $transaction, UpdateTransactionAction $action): RedirectResponse
     {
         Gate::authorize('update', $transaction);
+
+        $user = $request->user();
+        $sys = app(SystemSettingsService::class)->all();
+        if (! $user->is_admin && ! $sys['members_can_edit_transactions']) {
+            return back()->with('error', 'Quản trị viên đã tắt quyền tự chỉnh sửa giao dịch đối với thành viên.');
+        }
 
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:200'],

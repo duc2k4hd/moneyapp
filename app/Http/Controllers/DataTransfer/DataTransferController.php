@@ -11,6 +11,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FinancialAccount;
 use App\Models\ImportBatch;
 use App\Services\PageTitleHelper;
+use App\Services\SystemSettingsService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -85,6 +86,10 @@ final class DataTransferController extends Controller
 
     public function exportCsv(Request $request): Response
     {
+        $user = $request->user();
+        $sys = app(SystemSettingsService::class)->all();
+        abort_if(! $user->is_admin && ! $sys['members_can_export_csv'], 403, 'Quản trị viên đã tắt quyền xuất CSV đối với thành viên.');
+
         $startDate = $request->query('start_date');
         $endDate = $request->query('end_date');
 

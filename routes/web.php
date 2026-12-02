@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\AdminBankSyncController;
+use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Admin\AdminTeamReportController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Assets\AssetController;
@@ -166,6 +167,9 @@ Route::middleware(['auth', 'active.user', 'pin.unlocked', 'noindex'])->group(fun
         Route::post('/bank-sync', [AdminBankSyncController::class, 'store'])->name('bank-sync.store');
         Route::post('/bank-sync/{sync}/schedule', [AdminBankSyncController::class, 'updateSchedule'])->name('bank-sync.update-schedule');
         Route::post('/bank-sync/{sync}/sync-now', [AdminBankSyncController::class, 'syncNow'])->name('bank-sync.sync-now');
+
+        Route::get('/settings', [AdminSettingsController::class, 'index'])->name('settings.index');
+        Route::post('/settings', [AdminSettingsController::class, 'update'])->name('settings.update');
     });
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);

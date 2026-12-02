@@ -11,9 +11,9 @@
   "theme_color": "#2563EB",
   "icons": [
     {
-      "src": "/assets/icons/moneyapp-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/assets/branding/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

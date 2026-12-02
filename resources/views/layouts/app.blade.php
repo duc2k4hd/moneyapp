@@ -8,6 +8,8 @@
     $privacyMode = (bool) ($settings?->privacy_mode ?? false);
     $isCompact = ($settings?->ui_density ?? 'comfortable') === 'compact';
     $sidebarCollapsed = (bool) ($settings?->sidebar_collapsed ?? false);
+    $sysBranding = app(\App\Services\SystemSettingsService::class)->all();
+    $faviconUrl = $sysBranding['favicon_path'] . '?v=' . $sysBranding['favicon_version'];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -16,11 +18,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#2563EB">
+    <meta name="theme-color" content="{{ $sysBranding['primary_color'] }}">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/assets/icons/moneyapp-icon.svg" type="image/svg+xml">
+    <link rel="icon" href="{{ $faviconUrl }}">
+    <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
     <title>{{ $pageTitle ?? \App\Services\PageTitleHelper::forKey('dashboard') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'], 'assets/build')
     @livewireStyles
@@ -43,8 +46,12 @@
                 class="h-[52px] shrink-0 flex items-center border-b border-[#E2E8F0]"
             >
                 <a x-show="sidebarOpen" href="{{ route('dashboard') }}" class="flex items-center gap-2 min-w-0">
-                    <span class="w-7 h-7 rounded-[6px] bg-[#2563EB] text-white font-bold text-[14px] flex items-center justify-center shrink-0">M</span>
-                    <span class="font-semibold text-[14px] text-[#0F172A] truncate">{{ config('moneyapp.brand_name') }}</span>
+                    @if ($sysBranding['logo_path'])
+                        <img src="{{ $sysBranding['logo_path'] }}?v={{ $sysBranding['favicon_version'] }}" alt="{{ $sysBranding['brand_name'] }}" class="w-7 h-7 rounded-[6px] object-contain shrink-0">
+                    @else
+                        <span class="w-7 h-7 rounded-[6px] bg-[#2563EB] text-white font-bold text-[14px] flex items-center justify-center shrink-0">M</span>
+                    @endif
+                    <span class="font-semibold text-[14px] text-[#0F172A] truncate">{{ $sysBranding['brand_name'] }}</span>
                 </a>
                 <button
                     type="button"
@@ -189,6 +196,10 @@
                             <i data-lucide="refresh-cw" class="w-4 h-4 shrink-0"></i>
                             <span x-show="sidebarOpen" class="truncate">Đồng Bộ Ngân Hàng</span>
                         </a>
+                        <a href="{{ route('admin.settings.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('admin.settings.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0"></i>
+                            <span x-show="sidebarOpen" class="truncate">Cài Đặt Hệ Thống</span>
+                        </a>
                     @endif
                     <a href="{{ route('settings.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('settings.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
                         <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
@@ -240,6 +251,12 @@
 
             {{-- Page Content --}}
             <main class="flex-1 lg:overflow-y-auto no-scrollbar p-3 sm:p-5 pb-24 lg:pb-6 max-w-full">
+                @if (! empty($sysBranding['system_notice']))
+                    <div class="mb-4 px-4 py-2.5 text-[13px] rounded-[8px] bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E40AF] flex items-center gap-2">
+                        <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
+                        <span>{{ $sysBranding['system_notice'] }}</span>
+                    </div>
+                @endif
                 @if (session()->has('impersonator_admin_id'))
                     <div class="mb-4 px-4 py-2.5 text-[13px] rounded-[8px] bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] flex flex-wrap items-center justify-between gap-2">
                         <span>
