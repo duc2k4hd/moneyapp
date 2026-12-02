@@ -1,9 +1,16 @@
+<IfModule mod_dir.c>
+    DirectorySlash Off
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
 
     RewriteEngine On
+
+    # Chặn truy cập trực tiếp thư mục chứng từ bảo vệ
+    RewriteRule ^storage/protected(/.*)?$ - [F,L]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
@@ -12,6 +19,11 @@
     # Handle X-XSRF-Token Header
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Ưu tiên route Laravel /assets (tránh xung đột với thư mục vật lý public/assets)
+    # Các tệp tĩnh thật bên trong (/assets/build/*, /assets/fonts/*, /assets/icons/*) vẫn đi thẳng qua Apache
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^assets/?$ index.php [L]
 
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
