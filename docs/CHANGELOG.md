@@ -4,6 +4,16 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 1 (`P1-01`) (2026-12-02)
+
+### Added
+- `config/moneyapp.php`: Cấu hình tập trung thương hiệu, domain, múi giờ `Asia/Ho_Chi_Minh`, tiền tệ `VND`, định dạng ngày/giờ và tiêu đề trang.
+- `app/Services/MoneyMath.php`: Thư viện tính toán tiền tệ `BIGINT` minor unit kết hợp `bcmath`, làm tròn `HALF_UP` và bảo toàn tổng phân bổ.
+- `app/Services/MoneyFormatter.php`: Định dạng chuẩn `1.000.000 ₫`, hỗ trợ Privacy Mode và kiểm tra định dạng nhập liệu VND.
+- `app/Services/SafeMathParser.php`: Bộ phân tích biểu thức nhập nhanh theo thuật toán Shunting-yard + `bcmath` (không dùng `eval`).
+- `app/Services/DateBoundaryHelper.php` & `app/Services/PageTitleHelper.php`.
+- Unit tests cho toàn bộ 5 service lõi trong `tests/Unit/` (23/23 tests passed).
+
 ## [Unreleased] — Phase 0 (2026-12-02)
 
 ### Added

@@ -165,6 +165,6 @@ Hệ thống phải trả lời chính xác, truy xuất được đến từng 
 
 ## 7. Trạng Thái Hiện Tại
 
-- **Phase đang thực hiện**: `Phase 0 — Phân Tích Và Thiết Kế`
-- **Source code hiện tại**: Khung ứng dụng Laravel `13.45.0` sạch, đã có bảng mặc định (`users`, `sessions`, `cache`, `jobs`, `migrations`) trên MySQL `9.1.0` database `moneyapp`. Chưa có migration nghiệp vụ nào được viết.
+- **Phase đang thực hiện**: `Phase 1 — Foundation` (`P1-01` đã xong; `P1-02..P1-04` chờ duyệt phụ thuộc & migration)
+- **Source code hiện tại**: Khung Laravel `13.45.0` kèm `config/moneyapp.php`, các service lõi (`MoneyMath`, `MoneyFormatter`, `SafeMathParser`, `DateBoundaryHelper`, `PageTitleHelper`) và 23/23 PHPUnit tests pass. Chưa có migration nghiệp vụ nào được chạy.
 - **Trạng thái chi tiết**: Xem [PROGRESS.md](PROGRESS.md).

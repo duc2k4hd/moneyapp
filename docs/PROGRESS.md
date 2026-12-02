@@ -9,7 +9,7 @@
 | Phase | Tên Phase | Trạng thái | Tỷ lệ hoàn thành | Ghi chú |
 | :---: | :--- | :--- | :---: | :--- |
 | **Phase 0** | Phân Tích Và Thiết Kế | `done` | 100% | Hoàn tất 59 tài liệu: `AGENTS.md`, `README.md`, 22 `/docs/*.md`, 35 `/docs/modules/*_CONTEXT.md` |
-| **Phase 1** | Foundation (Auth, Settings, Shell, UI Kit) | `pending` | 0% | Chờ hoàn tất Phase 0 |
+| **Phase 1** | Foundation (Auth, Settings, Shell, UI Kit) | `in_progress` | 25% | Đã xong `P1-01` (`config/moneyapp.php`, `MoneyMath`, `MoneyFormatter`, `SafeMathParser`, `DateBoundaryHelper`, `PageTitleHelper`). Chờ duyệt diff cấu hình sẵn có, phụ thuộc mới (`livewire/livewire`) và schema DB Phase 1 |
 | **Phase 2** | Financial Core (Ledger, Accounts, Projection) | `pending` | 0% | Chờ Phase 1 |
 | **Phase 3** | Transaction Management & Quick Add | `pending` | 0% | Chờ Phase 2 |
 | **Phase 4** | Daily Finance & Calendar Cơ Bản | `pending` | 0% | Chờ Phase 3 |
