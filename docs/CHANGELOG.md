@@ -4,6 +4,16 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 1 (`P1-02..P1-04`) (2026-12-02)
+
+### Added
+- Cài đặt `livewire/livewire` (`v4.4.10`), `lucide`, `chart.js`, `@fontsource/be-vietnam-pro` (self-hosted tại `public/assets/fonts/`).
+- Cấu hình Vite xuất bản build vào `public/assets/build/` và cấu hình `config/filesystems.php` disk `protected_media` cùng symlink chọn lọc (không lộ `protected/`).
+- Migrations: `users` (2FA TOTP, App PIN, avatar, admin flag), `user_settings`, `audit_logs` (append-only).
+- Hệ thống Auth Admin (`moneyapp:create-admin`, Login, Logout, Reset Password, 2FA TOTP chuẩn RFC 6238 + recovery codes, App PIN, Rate limiting) và Security Middleware (`SecurityHeadersMiddleware`, `NoIndexPrivatePagesMiddleware`, `EnsureAppPinUnlockedMiddleware`).
+- Application Shell Desktop (Sidebar thu gọn, Topbar, Privacy Mode) & Mobile (Bottom Navigation 5 mục, More Bottom Sheet) cùng thư viện UI/Finance components (`ui.button`, `ui.icon-button`, `ui.modal`, `ui.empty-state`, `finance.amount-display`, `finance.balance-privacy-toggle`) và Settings 5 tab.
+- 36/36 PHPUnit tests passed (122 assertions) và Laravel Pint passed.
+
 ## [Unreleased] — Phase 1 (`P1-01`) (2026-12-02)
 
 ### Added

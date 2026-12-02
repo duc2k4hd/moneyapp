@@ -9,8 +9,8 @@
 | Phase | Tên Phase | Trạng thái | Tỷ lệ hoàn thành | Ghi chú |
 | :---: | :--- | :--- | :---: | :--- |
 | **Phase 0** | Phân Tích Và Thiết Kế | `done` | 100% | Hoàn tất 59 tài liệu: `AGENTS.md`, `README.md`, 22 `/docs/*.md`, 35 `/docs/modules/*_CONTEXT.md` |
-| **Phase 1** | Foundation (Auth, Settings, Shell, UI Kit) | `in_progress` | 25% | Đã xong `P1-01` (`config/moneyapp.php`, `MoneyMath`, `MoneyFormatter`, `SafeMathParser`, `DateBoundaryHelper`, `PageTitleHelper`). Chờ duyệt diff cấu hình sẵn có, phụ thuộc mới (`livewire/livewire`) và schema DB Phase 1 |
-| **Phase 2** | Financial Core (Ledger, Accounts, Projection) | `pending` | 0% | Chờ Phase 1 |
+| **Phase 1** | Foundation (Auth, Settings, Shell, UI Kit) | `done` | 100% | Hoàn tất `P1-01..P1-04`: Livewire 4.4, Vite `public/assets/build`, Auth + 2FA TOTP + App PIN, Settings 5 tab, Shell Desktop/Mobile |
+| **Phase 2** | Financial Core (Ledger, Accounts, Projection) | `in_progress` | 0% | Sẵn sàng bắt đầu `P2-01` (Schema Currencies, Ledger & Accounts) |
 | **Phase 3** | Transaction Management & Quick Add | `pending` | 0% | Chờ Phase 2 |
 | **Phase 4** | Daily Finance & Calendar Cơ Bản | `pending` | 0% | Chờ Phase 3 |
 | **Phase 5** | Financial Planning & Budgets | `pending` | 0% | Chờ Phase 3 |

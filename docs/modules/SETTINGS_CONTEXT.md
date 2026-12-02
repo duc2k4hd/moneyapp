@@ -39,6 +39,6 @@ Quản lý tập trung toàn bộ cấu hình cá nhân hóa của người dùn
 - **Test cases**: `TC-SET-01` (thay đổi giờ nhắc 22:00 -> 21:30 có hiệu lực cho cron), `TC-SET-02` (Privacy Mode lưu và áp dụng đồng bộ), `TC-SET-03` (gửi email thử qua Queue/Mail::fake).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: `config/moneyapp.php`, migration `user_settings`, Controller, Views và tests.
-- **Lỗi đã biết**: `config/app.php` hiện vẫn để `'timezone' => 'UTC'` và `.env` để `APP_LOCALE=en`.
+- **Đã hoàn thành**: `config/moneyapp.php`, migration & model `UserSetting`, `SettingsController`, giao diện Settings 5 tab (`account`, `financial`, `notifications`, `appearance`, `data`), quản lý phiên & đăng xuất thiết bị khác, Privacy Mode toggle, và `SettingsTest`.
+- **Chưa hoàn thành**: Nút "Gửi email thử" (Phase 10 cùng Outbox Notification) và các công cụ Dữ liệu (Phase 2 & 11–13).
+- **Lỗi đã biết**: Chưa có.

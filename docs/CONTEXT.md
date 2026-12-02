@@ -165,6 +165,6 @@ Hệ thống phải trả lời chính xác, truy xuất được đến từng 
 
 ## 7. Trạng Thái Hiện Tại
 
-- **Phase đang thực hiện**: `Phase 1 — Foundation` (`P1-01` đã xong; `P1-02..P1-04` chờ duyệt phụ thuộc & migration)
-- **Source code hiện tại**: Khung Laravel `13.45.0` kèm `config/moneyapp.php`, các service lõi (`MoneyMath`, `MoneyFormatter`, `SafeMathParser`, `DateBoundaryHelper`, `PageTitleHelper`) và 23/23 PHPUnit tests pass. Chưa có migration nghiệp vụ nào được chạy.
+- **Phase đang thực hiện**: `Phase 1 — Foundation` (Đã hoàn thành 100%, chuẩn bị chuyển sang `Phase 2 — Financial Core`)
+- **Source code hiện tại**: Laravel `13.45.0` + Livewire `4.4.10` + Tailwind v4 + Lucide + Chart.js (self-hosted tại `public/assets/build/`), Auth/2FA TOTP/App PIN, `user_settings`, `audit_logs`, Application Shell Desktop & Mobile. Đã chạy migrations trên MySQL `moneyapp`.
 - **Trạng thái chi tiết**: Xem [PROGRESS.md](PROGRESS.md).

@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\EnsureAppPinUnlockedMiddleware;
+use App\Http\Middleware\NoIndexPrivatePagesMiddleware;
+use App\Http\Middleware\SecurityHeadersMiddleware;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +15,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->append(SecurityHeadersMiddleware::class);
+
+        $middleware->alias([
+            'noindex' => NoIndexPrivatePagesMiddleware::class,
+            'pin.unlocked' => EnsureAppPinUnlockedMiddleware::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

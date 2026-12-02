@@ -42,6 +42,6 @@ Bảo vệ toàn bộ dữ liệu tài chính cá nhân bằng hệ thống xác
 - **Test cases**: `TC-AUTH-01` (chặn `/register`), `TC-AUTH-02` (rate limit login), `TC-AUTH-03` (2FA + recovery code một lần), `TC-AUTH-04` (đăng xuất thiết bị khác), `TC-AUTH-05` (yêu cầu re-auth khi restore).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Bảng `users`, `sessions`, `password_reset_tokens` và model `App\Models\User` mặc định của Laravel 13.
-- **Chưa hoàn thành**: Toàn bộ UI/Controller/2FA/PIN/Middleware bảo mật/Command `moneyapp:create-admin`.
+- **Đã hoàn thành**: Migrations `users` (2FA/PIN/admin) & `audit_logs`, `TotpService`, `AuditLogger`, `CreateAdminCommand` (`moneyapp:create-admin`), `AuthenticatedSessionController`, `TwoFactorChallengeController`, `PasswordResetLinkController`, `NewPasswordController`, `ConfirmablePasswordController`, `AppPinLockController`, `SecurityHeadersMiddleware`, `NoIndexPrivatePagesMiddleware`, `EnsureAppPinUnlockedMiddleware`, toàn bộ Auth Blade views và tests (`AuthAndSecurityTest`, `CreateAdminCommandTest`, `TotpServiceTest`).
+- **Chưa hoàn thành**: Upload avatar trong hồ sơ cá nhân (sẽ hoàn thiện cùng module Attachment ở Phase 11).
 - **Lỗi đã biết**: Chưa có.

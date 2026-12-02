@@ -1,7 +1,62 @@
 <?php
 
+declare(strict_types=1);
+
+use App\Http\Controllers\Auth\AppPinLockController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\ConfirmablePasswordController;
+use App\Http\Controllers\Auth\NewPasswordController;
+use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\SettingsController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return Auth::check()
+        ? redirect()->route('dashboard')
+        : redirect()->route('login');
+})->name('home');
+
+Route::middleware(['guest', 'noindex'])->group(function (): void {
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+
+    Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email');
+
+    Route::get('/reset-password/{token}', [NewPasswordController::class, 'create'])->name('password.reset');
+    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store');
+
+    Route::get('/two-factor-challenge', [TwoFactorChallengeController::class, 'create'])->name('two-factor.login');
+    Route::post('/two-factor-challenge', [TwoFactorChallengeController::class, 'store']);
+});
+
+Route::middleware(['auth', 'noindex'])->group(function (): void {
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+
+    Route::get('/confirm-password', [ConfirmablePasswordController::class, 'show'])->name('password.confirm');
+    Route::post('/confirm-password', [ConfirmablePasswordController::class, 'store']);
+
+    Route::get('/lock-screen', [AppPinLockController::class, 'show'])->name('app.lock');
+    Route::post('/lock-screen', [AppPinLockController::class, 'lock'])->name('app.lock.trigger');
+    Route::post('/unlock-screen', [AppPinLockController::class, 'unlock'])->name('app.unlock');
+});
+
+Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/dashboard/privacy-toggle', [DashboardController::class, 'togglePrivacy'])->name('dashboard.privacy-toggle');
+
+    Route::get('/settings/{section?}', [SettingsController::class, 'index'])->name('settings.index');
+    Route::patch('/settings/account/profile', [SettingsController::class, 'updateProfile'])->name('settings.profile.update');
+    Route::patch('/settings/account/password', [SettingsController::class, 'updatePassword'])->name('settings.password.update');
+    Route::patch('/settings/account/pin', [SettingsController::class, 'updatePin'])->name('settings.pin.update');
+    Route::post('/settings/account/2fa/start', [SettingsController::class, 'startTwoFactor'])->name('settings.2fa.start');
+    Route::post('/settings/account/2fa/confirm', [SettingsController::class, 'confirmTwoFactor'])->name('settings.2fa.confirm');
+    Route::delete('/settings/account/2fa', [SettingsController::class, 'disableTwoFactor'])->middleware('password.confirm')->name('settings.2fa.disable');
+    Route::delete('/settings/account/sessions', [SettingsController::class, 'revokeOtherSessions'])->middleware('password.confirm')->name('settings.sessions.revoke');
+    Route::patch('/settings/financial', [SettingsController::class, 'updateFinancial'])->name('settings.financial.update');
+    Route::patch('/settings/notifications', [SettingsController::class, 'updateNotifications'])->name('settings.notifications.update');
+    Route::patch('/settings/appearance', [SettingsController::class, 'updateAppearance'])->name('settings.appearance.update');
 });

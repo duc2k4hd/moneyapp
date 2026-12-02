@@ -47,6 +47,15 @@ return [
             'report' => false,
         ],
 
+        'protected_media' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/protected'),
+            'serve' => false,
+            'visibility' => 'private',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
@@ -74,7 +83,11 @@ return [
     */
 
     'links' => [
-        public_path('storage') => storage_path('app/public'),
+        public_path('storage/branding') => storage_path('app/public/branding'),
+        public_path('storage/avatars') => storage_path('app/public/avatars'),
+        public_path('storage/wallets') => storage_path('app/public/wallets'),
+        public_path('storage/categories') => storage_path('app/public/categories'),
+        public_path('storage/pwa') => storage_path('app/public/pwa'),
     ],
 
 ];

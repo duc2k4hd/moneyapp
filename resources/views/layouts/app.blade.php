@@ -1,0 +1,186 @@
+@props([
+    'pageTitle' => null,
+    'heading' => '',
+])
+@php
+    $user = auth()->user();
+    $settings = $user?->getOrCreateSettings();
+    $privacyMode = (bool) ($settings?->privacy_mode ?? false);
+    $isCompact = ($settings?->ui_density ?? 'comfortable') === 'compact';
+    $sidebarCollapsed = (bool) ($settings?->sidebar_collapsed ?? false);
+@endphp
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#FFFFFF">
+    <title>{{ $pageTitle ?? \App\Services\PageTitleHelper::forKey('dashboard') }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'], 'assets/build')
+    @livewireStyles
+</head>
+<body
+    x-data="{
+        sidebarOpen: {{ $sidebarCollapsed ? 'false' : 'true' }},
+        mobileMoreOpen: false,
+    }"
+    class="min-h-screen bg-[#FFFFFF] text-[#0F172A] {{ $isCompact ? 'text-[13px]' : 'text-[14px]' }}"
+>
+    <div class="flex min-h-screen">
+        {{-- Desktop Sidebar --}}
+        <aside
+            :class="sidebarOpen ? 'w-[224px]' : 'w-[56px]'"
+            class="hidden lg:flex flex-col shrink-0 bg-[#F8FAFC] border-r border-[#E2E8F0] transition-[width] duration-150 select-none"
+        >
+            <div class="h-[52px] flex items-center justify-between px-3 border-b border-[#E2E8F0]">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 min-w-0">
+                    <span class="w-7 h-7 rounded-[6px] bg-[#2563EB] text-white font-bold text-[14px] flex items-center justify-center shrink-0">M</span>
+                    <span x-show="sidebarOpen" class="font-semibold text-[14px] text-[#0F172A] truncate">{{ config('moneyapp.brand_name') }}</span>
+                </a>
+                <button
+                    type="button"
+                    x-on:click="sidebarOpen = !sidebarOpen"
+                    class="w-7 h-7 flex items-center justify-center rounded-[4px] text-[#64748B] hover:bg-[#E2E8F0]/60 hover:text-[#0F172A] cursor-pointer"
+                    aria-label="Thu gọn thanh bên"
+                >
+                    <i data-lucide="panel-left" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto p-2 space-y-4">
+                <div>
+                    <p x-show="sidebarOpen" class="px-2 mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Tổng Quan</p>
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('dashboard') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Tổng Quan</span>
+                    </a>
+                </div>
+
+                <div>
+                    <p x-show="sidebarOpen" class="px-2 mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Hệ Thống</p>
+                    <a href="{{ route('settings.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('settings.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Cài Đặt</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="p-2 border-t border-[#E2E8F0]">
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium text-[#64748B] hover:bg-[#FEE2E2]/50 hover:text-[#DC2626] cursor-pointer">
+                        <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Đăng Xuất</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        {{-- Main Shell --}}
+        <div class="flex-1 flex flex-col min-w-0">
+            {{-- Topbar --}}
+            <header class="h-[52px] sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-3 sm:px-5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="lg:hidden w-7 h-7 rounded-[6px] bg-[#2563EB] text-white font-bold text-[13px] flex items-center justify-center shrink-0">M</span>
+                    <h1 class="text-[16px] sm:text-[18px] font-semibold text-[#0F172A] truncate">
+                        {{ $heading ?: 'Tổng Quan Tài Chính' }}
+                    </h1>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <x-finance.balance-privacy-toggle :privacyMode="$privacyMode" />
+
+                    @if($user?->hasPinEnabled())
+                        <form method="POST" action="{{ route('app.lock.trigger') }}">
+                            @csrf
+                            <x-ui.icon-button type="submit" label="Khóa ứng dụng bằng PIN">
+                                <i data-lucide="lock" class="w-4 h-4"></i>
+                            </x-ui.icon-button>
+                        </form>
+                    @endif
+
+                    <a href="{{ route('settings.index') }}" class="hidden sm:inline-flex items-center gap-2 h-9 px-2.5 rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] text-[13px] font-medium text-[#0F172A] hover:bg-[#F1F5F9]">
+                        <i data-lucide="user" class="w-4 h-4 text-[#64748B]"></i>
+                        <span class="max-w-[120px] truncate">{{ $user?->name }}</span>
+                    </a>
+                </div>
+            </header>
+
+            {{-- Page Content --}}
+            <main class="flex-1 p-3 sm:p-5 pb-24 lg:pb-6 max-w-full">
+                @if (session('status'))
+                    <div class="mb-4 px-3.5 py-2.5 text-[13px] rounded-[6px] bg-[#F0FDF4] border border-[#BBF7D0] text-[#15803D] flex items-center justify-between">
+                        <span>{{ session('status') }}</span>
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div class="mb-4 px-3.5 py-2.5 text-[13px] rounded-[6px] bg-[#FEF2F2] border border-[#FECACA] text-[#DC2626]">
+                        <ul class="list-disc list-inside space-y-0.5">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                {{ $slot }}
+            </main>
+        </div>
+    </div>
+
+    {{-- Mobile Bottom Navigation --}}
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E2E8F0] safe-bottom">
+        <div class="grid grid-cols-5 h-[56px] items-center">
+            <a href="{{ route('dashboard') }}" class="flex flex-col items-center justify-center min-h-[44px] text-[11px] {{ request()->routeIs('dashboard') ? 'text-[#2563EB] font-semibold' : 'text-[#64748B]' }}">
+                <i data-lucide="layout-dashboard" class="w-5 h-5 mb-0.5"></i>
+                <span>Tổng Quan</span>
+            </a>
+            <a href="{{ route('dashboard') }}" class="flex flex-col items-center justify-center min-h-[44px] text-[11px] text-[#64748B]">
+                <i data-lucide="arrow-left-right" class="w-5 h-5 mb-0.5"></i>
+                <span>Giao Dịch</span>
+            </a>
+            <div class="flex items-center justify-center">
+                <a href="{{ route('dashboard') }}" aria-label="Thêm giao dịch" class="w-11 h-11 rounded-full bg-[#2563EB] text-white flex items-center justify-center hover:bg-[#1D4ED8]">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                </a>
+            </div>
+            <a href="{{ route('dashboard') }}" class="flex flex-col items-center justify-center min-h-[44px] text-[11px] text-[#64748B]">
+                <i data-lucide="pie-chart" class="w-5 h-5 mb-0.5"></i>
+                <span>Báo Cáo</span>
+            </a>
+            <button type="button" x-on:click="mobileMoreOpen = !mobileMoreOpen" class="flex flex-col items-center justify-center min-h-[44px] text-[11px] {{ request()->routeIs('settings.*') ? 'text-[#2563EB] font-semibold' : 'text-[#64748B]' }} cursor-pointer">
+                <i data-lucide="menu" class="w-5 h-5 mb-0.5"></i>
+                <span>Thêm Nữa</span>
+            </button>
+        </div>
+    </nav>
+
+    {{-- Mobile More Bottom Sheet --}}
+    <div x-show="mobileMoreOpen" x-cloak class="lg:hidden fixed inset-0 z-50 bg-[#0F172A]/40 flex items-end" x-on:click.self="mobileMoreOpen = false">
+        <div class="w-full bg-white rounded-t-[8px] border-t border-[#E2E8F0] p-4 space-y-2 safe-bottom">
+            <div class="flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
+                <span class="text-[14px] font-semibold text-[#0F172A]">Menu Mở Rộng</span>
+                <button type="button" x-on:click="mobileMoreOpen = false" class="p-2 text-[#64748B]" aria-label="Đóng">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <a href="{{ route('settings.index') }}" class="flex items-center gap-3 px-3 py-3 rounded-[6px] text-[14px] text-[#0F172A] hover:bg-[#F8FAFC]">
+                <i data-lucide="settings" class="w-5 h-5 text-[#64748B]"></i>
+                <span>Cài Đặt Hệ Thống</span>
+            </a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="w-full flex items-center gap-3 px-3 py-3 rounded-[6px] text-[14px] text-[#DC2626] hover:bg-[#FEF2F2]">
+                    <i data-lucide="log-out" class="w-5 h-5"></i>
+                    <span>Đăng Xuất</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    @livewireScripts
+</body>
+</html>
