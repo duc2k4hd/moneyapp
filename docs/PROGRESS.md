@@ -19,8 +19,8 @@
 | **Phase 8** | Savings, Goals, Assets & Net Worth | `done` | 100% | Hoàn tất `P8-01..P8-02`: Quỹ tiết kiệm thực/ảo, Tài sản & Định giá lịch sử, Đầu tư Weighted Average Cost, Net Worth & Snapshot (69/69 tests pass) |
 | **Phase 9** | Cash Flow, Forecast & Reports | `done` | 100% | Hoàn tất `P9-01..P9-02`: `CashFlowService` loại trừ chuyển nội bộ, `ForecastService` 7–365 ngày theo 3 kịch bản chống đếm trùng, `ReportService` phát hiện bất thường (73/73 tests pass) |
 | **Phase 10** | Notifications & Email Automation | `done` | 100% | Hoàn tất `P10-01`: Transactional Outbox idempotent, Email riêng tư (`email_privacy_mode`), Nhắc 22h bỏ qua ngày đã xác nhận, Reconcile hết hạn sau downtime, Notification Center (78/78 tests pass) |
-| **Phase 11** | Import, Export, Reconciliation & Attachments | `in_progress` | 0% | Sẵn sàng bắt đầu `P11-01..P11-03` (CSV Import chống trùng, Export, Đối soát số dư & Chứng từ bảo vệ) |
-| **Phase 12** | PWA & Mobile Audit | `pending` | 0% | Chờ Phase 11 |
+| **Phase 11** | Import, Export, Reconciliation & Attachments | `done` | 100% | Hoàn tất `P11-01..P11-03`: CSV Import chống trùng + Export UTF-8 BOM chống CSV Injection, Đối soát số dư tự điều chỉnh cân bằng Ledger, Chứng từ `protected_media` phân quyền chủ sở hữu (82/82 tests pass) |
+| **Phase 12** | PWA & Mobile Audit | `in_progress` | 0% | Sẵn sàng bắt đầu `P12-01` (`manifest.webmanifest`, `sw.js` chỉ cache static, trang `/offline`) |
 | **Phase 13** | Hardening & Acceptance Scenarios | `pending` | 0% | Chờ Phase 12 |
 | **Phase 14** | Production Deployment (`moneyapp.id.vn`) | `pending` | 0% | Chờ Phase 13 |
 

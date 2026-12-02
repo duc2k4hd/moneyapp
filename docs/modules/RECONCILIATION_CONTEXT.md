@@ -43,6 +43,6 @@ Giữ cho số liệu trên Money App khớp chính xác với tiền mặt th�
 - **Test cases**: `TC-REC-ACC-01` (số dư hệ thống 5.5M vs thực tế 5.45M -> chênh lệch -50k, tạo điều chỉnh đúng Ledger), `TC-REC-ACC-02` (tick đối soát chuyển `reconciliation_status = reconciled` và cập nhật `reconciled_balance_minor`), `TC-REC-ACC-03` (`reconcile-ledger` phát hiện sai lệch nếu cố tình sửa tay projection).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, actions, commands, UI và tests.
+- **Đã hoàn thành**: Bảng `reconciliations`, model `Reconciliation`, `ReconciliationService` (so sánh số dư lịch sử từ `journal_lines`, tùy chọn tạo `BalanceAdjustment` cân bằng Ledger), `ReconciliationController`, `reconciliations/index.blade.php` và tests.
+- **Chưa hoàn thành**: Khóa kỳ tài chính nâng cao (nếu cần ở Phase 13).
 - **Lỗi đã biết**: Chưa có.

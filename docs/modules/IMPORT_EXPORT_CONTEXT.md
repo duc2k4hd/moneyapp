@@ -39,6 +39,6 @@ Cho phép nhập hàng loạt dữ liệu từ sao kê ngân hàng / Excel / CSV
 - **Test cases**: `TC-IMP-01`, `TC-IMP-02`, `TC-IMP-03` (rollback batch tạo bút toán đảo chính xác), `TC-SEC-03` (chống formula injection).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ schema, jobs, parser, wizard UI và tests. *(Cần xác nhận chọn thư viện XLSX nhẹ như `openspout/openspout` ở Phase 11).*
+- **Đã hoàn thành**: Migration `2026_12_02_000017`, `ImportBatch`, `ImportRow`, `CsvImportExportService` (chống trùng `fingerprint`, ghi sổ idempotent, xuất UTF-8 BOM chống formula injection), `DataTransferController`, `data_transfer/index.blade.php` và `DataTransferReconciliationAndAttachmentsTest`.
+- **Chưa hoàn thành**: Hỗ trợ XLSX đa sheet (khi được duyệt thêm thư viện đọc/ghi XLSX).
 - **Lỗi đã biết**: Chưa có.

@@ -148,6 +148,18 @@
                         <i data-lucide="bell" class="w-4 h-4 shrink-0"></i>
                         <span x-show="sidebarOpen" class="truncate">Thông Báo</span>
                     </a>
+                    <a href="{{ route('reconciliations.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('reconciliations.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="scale" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Đối Soát Số Dư</span>
+                    </a>
+                    <a href="{{ route('data-transfer.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('data-transfer.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Nhập / Xuất CSV</span>
+                    </a>
+                    <a href="{{ route('attachments.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('attachments.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="paperclip" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Chứng Từ</span>
+                    </a>
                     <a href="{{ route('settings.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('settings.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
                         <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
                         <span x-show="sidebarOpen" class="truncate">Cài Đặt</span>

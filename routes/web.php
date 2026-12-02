@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Assets\AssetController;
 use App\Http\Controllers\Assets\NetWorthController;
+use App\Http\Controllers\Attachments\AttachmentController;
 use App\Http\Controllers\Auth\AppPinLockController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
@@ -17,12 +18,14 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CreditCardController;
 use App\Http\Controllers\DailyFinanceController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DataTransfer\DataTransferController;
 use App\Http\Controllers\DebtController;
 use App\Http\Controllers\FinancialAccountController;
 use App\Http\Controllers\FinancialPlanController;
 use App\Http\Controllers\InstallmentController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\Reconciliation\ReconciliationController;
 use App\Http\Controllers\RecurringRuleController;
 use App\Http\Controllers\Reports\CashFlowController;
 use App\Http\Controllers\Reports\ForecastController;
@@ -125,6 +128,18 @@ Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void 
     Route::post('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.mark-read');
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.mark-all-read');
     Route::post('/settings/notifications/test-email', [NotificationController::class, 'sendTestEmail'])->name('settings.notifications.test-email');
+
+    Route::get('/data-transfer', [DataTransferController::class, 'index'])->name('data-transfer.index');
+    Route::post('/data-transfer/import/preview', [DataTransferController::class, 'previewImport'])->name('data-transfer.import.preview');
+    Route::post('/data-transfer/import/{batch}/commit', [DataTransferController::class, 'commitImport'])->name('data-transfer.import.commit');
+    Route::get('/data-transfer/export/csv', [DataTransferController::class, 'exportCsv'])->name('data-transfer.export.csv');
+
+    Route::get('/reconciliations', [ReconciliationController::class, 'index'])->name('reconciliations.index');
+    Route::post('/reconciliations', [ReconciliationController::class, 'store'])->name('reconciliations.store');
+
+    Route::get('/attachments', [AttachmentController::class, 'index'])->name('attachments.index');
+    Route::post('/attachments', [AttachmentController::class, 'store'])->name('attachments.store');
+    Route::get('/attachments/{attachment}/file', [AttachmentController::class, 'show'])->name('attachments.show');
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
     Route::post('/accounts/{account}/archive', [FinancialAccountController::class, 'archive'])->name('accounts.archive');

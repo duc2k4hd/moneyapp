@@ -4,6 +4,17 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 
 ---
 
+## [Unreleased] — Phase 11 (`P11-01..P11-03`) (2026-12-02)
+
+### Added
+- Migration `2026_12_02_000017` cho `import_batches`, `import_rows`, `reconciliations`, `attachments` và các models tương ứng.
+- `CsvImportExportService`: phân tích xem trước CSV chống trùng lặp bằng `fingerprint` SHA-256, ghi sổ qua `CreateTransactionAction`, xuất CSV chuẩn UTF-8 BOM chống CSV Injection.
+- `ReconciliationService`: so sánh số dư sao kê với số dư sổ cái tại ngày đối soát và tùy chọn tạo bút toán `BalanceAdjustment` cân bằng Ledger.
+- `AttachmentService` & `AttachmentController`: lưu chứng từ JPEG/PNG/WEBP/PDF trong `storage/app/public/protected/` (`protected_media`) và phục vụ có xác thực, phân quyền chủ sở hữu, header `nosniff` và `no-store`.
+- Kiểm thử `DataTransferReconciliationAndAttachmentsTest`: **82/82 tests passed** (358 assertions).
+
+---
+
 ## [Unreleased] — Phase 10 (`P10-01`) (2026-12-02)
 
 ### Added

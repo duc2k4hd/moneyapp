@@ -39,6 +39,6 @@ Cho phép người dùng chụp/upload ảnh hóa đơn và file PDF chứng t�
 - **Test cases**: `TC-SEC-01` (chặn truy cập URL chưa auth), `TC-SEC-02` (chặn file `.svg` và `.php` giả mạo `.jpg`), `TC-ATT-01` (strip EXIF thành công và xóa file vật lý khi xóa chứng từ chưa gắn khóa kỳ).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Cấu hình `protected_media` disk, symlink chọn lọc, Controller, Service và tests.
+- **Đã hoàn thành**: Bảng `attachments`, model `Attachment`, `AttachmentService` (kiểm tra MIME & dung lượng, lưu `protected_media` có SHA-256), `AttachmentController` (xác thực + phân quyền chủ sở hữu + `nosniff`/`no-store`), `attachments/index.blade.php` và tests bảo mật.
+- **Chưa hoàn thành**: Tự động tạo thumbnail & OCR hóa đơn (tùy chọn mở rộng sau).
 - **Lỗi đã biết**: Chưa có.

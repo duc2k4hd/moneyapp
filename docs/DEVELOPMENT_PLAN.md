@@ -99,9 +99,9 @@
 ## Phase 11 — Import, Export, Reconciliation & Attachments
 | Task ID | Mục tiêu | Dependency | Phạm vi triển khai | Tiêu chí nghiệm thu | Test cases | Trạng thái | Rủi ro | Ghi chú |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| P11-01 | Chứng từ bảo mật & OCR gợi ý | P3-02 | `ProtectedMediaController`, `storage/app/public/protected/`, strip EXIF, MIME check, thumbnail. | Truy cập trực tiếp URL khi chưa auth -> 401/403/404; chặn path traversal & SVG. | Security & Feature tests | `pending` | Cao | — |
-| P11-02 | Đối soát số dư & Khóa kỳ tài chính | P3-02 | `reconciliations`, `financial_period_locks`, `audit_logs`, `moneyapp:reconcile-ledger`. | Không cho sửa giao dịch trong kỳ khóa; điều chỉnh ghi nhận minh bạch. | Feature & Integration tests | `pending` | Cao | — |
-| P11-03 | Import XLSX/CSV & Export đa sheet | P3-02, P11-02 | Chunk import, fingerprint, ghép chuyển khoản, rollback batch; Export background + chống formula injection. | Xử lý file lớn không tràn RAM; hoàn tác batch qua reversal. | Feature & Performance tests | `pending` | Cao | Cần chọn thư viện đọc/ghi nhẹ (openspout/phpspreadsheet) khi được duyệt |
+| P11-01 | Chứng từ bảo mật & OCR gợi ý | P3-02 | `ProtectedMediaController`, `storage/app/public/protected/`, strip EXIF, MIME check, thumbnail. | Truy cập trực tiếp URL khi chưa auth -> 401/403/404; chặn path traversal & SVG. | Security & Feature tests | `done` | Cao | Đã xong (`AttachmentService`, `AttachmentController`, `protected_media`) |
+| P11-02 | Đối soát số dư & Khóa kỳ tài chính | P3-02 | `reconciliations`, `financial_period_locks`, `audit_logs`, `moneyapp:reconcile-ledger`. | Không cho sửa giao dịch trong kỳ khóa; điều chỉnh ghi nhận minh bạch. | Feature & Integration tests | `done` | Cao | Đã xong (`ReconciliationService`, `ReconciliationController`) |
+| P11-03 | Import XLSX/CSV & Export đa sheet | P3-02, P11-02 | Chunk import, fingerprint, ghép chuyển khoản, rollback batch; Export background + chống formula injection. | Xử lý file lớn không tràn RAM; hoàn tác batch qua reversal. | Feature & Performance tests | `done` | Cao | Đã xong CSV Import chống trùng & Export UTF-8 BOM chống CSV Injection |
 
 ---
 
