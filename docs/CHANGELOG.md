@@ -7,6 +7,8 @@ Tất cả các thay đổi đáng chú ý của dự án sẽ được ghi nh�
 ## [Unreleased] — Phase 14 (`P14-01`) (2026-12-02)
 
 ### Added
+- Tối ưu hiệu năng frontend bằng lazy dynamic import cho `resources/js/charts.js` (tách riêng chunk `charts` 184 kB, chỉ tải trên trang có biểu đồ, giảm bundle chính xuống dưới 500 kB).
+- Xây dựng Tìm Kiếm Toàn Cục (`SearchController`, `/search`, `search/index.blade.php`) và kiểm thử `GlobalSearchTest` (**89/89 tests passed**, 399 assertions).
 - Tích hợp biểu đồ tương tác **Chart.js** (`resources/js/charts.js`): biểu đồ Donut Cơ cấu chi tiêu (`reports/index`), biểu đồ Đường Dự báo dòng tiền có đoạn cảnh báo đỏ khi âm số dư (`forecast/index`), và biểu đồ Đường Xu hướng Tài sản ròng (`net_worth/index`).
 - Lệnh `moneyapp:production-check` kiểm tra tự động `APP_KEY`, kết nối DB, Vite/PWA assets, phát hiện symlink cấm `public/storage/protected`, quyền ghi storage/cache và toàn vẹn Sổ Cái Kép.
 - Gói cấu hình triển khai production: `deploy/nginx-moneyapp.conf`, `deploy/supervisor-moneyapp-worker.conf`, `deploy/deploy.sh`.

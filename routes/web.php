@@ -31,6 +31,7 @@ use App\Http\Controllers\Reports\CashFlowController;
 use App\Http\Controllers\Reports\ForecastController;
 use App\Http\Controllers\Reports\ReportController;
 use App\Http\Controllers\Savings\SavingController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Auth;
@@ -74,6 +75,7 @@ Route::middleware(['auth', 'noindex'])->group(function (): void {
 Route::middleware(['auth', 'pin.unlocked', 'noindex'])->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/dashboard/privacy-toggle', [DashboardController::class, 'togglePrivacy'])->name('dashboard.privacy-toggle');
+    Route::get('/search', [SearchController::class, 'index'])->name('search.index');
 
     Route::get('/daily/{date?}', [DailyFinanceController::class, 'show'])->name('daily.show');
     Route::post('/daily/{date}/confirm', [DailyFinanceController::class, 'confirm'])->name('daily.confirm');

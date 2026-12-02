@@ -37,6 +37,6 @@ Giúp người dùng tìm kiếm cực nhanh giao dịch, hóa đơn, công nợ
 - **Test cases**: `TC-SRC-01` (tìm tiếng Việt có dấu chính xác & chống wildcard `%`), `TC-SRC-02` (tốc độ tìm kiếm trên 100.000 giao dịch), `TC-SRC-03` (lưu và áp dụng lại bộ lọc).
 
 ## 10. Trạng thái triển khai hiện tại
-- **Đã hoàn thành**: Chưa có.
-- **Chưa hoàn thành**: Toàn bộ search service, `saved_filters` và command palette UI.
+- **Đã hoàn thành**: `SearchController`, route `search.index` (`/search`), `search/index.blade.php` tìm kiếm toàn cục trên giao dịch, tài khoản, hóa đơn, công nợ, tài sản, mục tiêu tiết kiệm (cô lập theo `user_id`), link sidebar và `GlobalSearchTest`.
+- **Chưa hoàn thành**: Bộ lọc đã lưu (`saved_filters`) và phím tắt `Ctrl+K` (tùy chọn mở rộng sau).
 - **Lỗi đã biết**: Chưa có.

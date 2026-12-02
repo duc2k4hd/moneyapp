@@ -60,6 +60,10 @@
                         <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
                         <span x-show="sidebarOpen" class="truncate">Tổng Quan</span>
                     </a>
+                    <a href="{{ route('search.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('search.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                        <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+                        <span x-show="sidebarOpen" class="truncate">Tìm Kiếm</span>
+                    </a>
                     <a href="{{ route('daily.show') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('daily.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
                         <i data-lucide="calendar-check" class="w-4 h-4 shrink-0"></i>
                         <span x-show="sidebarOpen" class="truncate">Hôm Nay</span>

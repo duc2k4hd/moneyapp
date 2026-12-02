@@ -1,5 +1,4 @@
 import { createIcons, icons } from 'lucide';
-import { renderMoneyAppCharts } from './charts';
 
 function renderMoneyAppIcons() {
     createIcons({ icons });
@@ -7,7 +6,9 @@ function renderMoneyAppIcons() {
 
 function bootMoneyAppUi() {
     renderMoneyAppIcons();
-    renderMoneyAppCharts();
+    if (document.querySelector('canvas[data-moneyapp-chart]')) {
+        import('./charts').then(({ renderMoneyAppCharts }) => renderMoneyAppCharts());
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
