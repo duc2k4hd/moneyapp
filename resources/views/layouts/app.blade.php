@@ -32,28 +32,32 @@
     }"
     class="min-h-screen bg-[#FFFFFF] text-[#0F172A] {{ $isCompact ? 'text-[13px]' : 'text-[14px]' }}"
 >
-    <div class="flex min-h-screen">
+    <div class="flex min-h-screen lg:h-screen lg:overflow-hidden">
         {{-- Desktop Sidebar --}}
         <aside
-            :class="sidebarOpen ? 'w-[224px]' : 'w-[56px]'"
-            class="hidden lg:flex flex-col shrink-0 bg-[#F8FAFC] border-r border-[#E2E8F0] transition-[width] duration-150 select-none"
+            :class="sidebarOpen ? 'w-[224px]' : 'w-[64px]'"
+            class="hidden lg:flex flex-col shrink-0 lg:h-screen lg:overflow-hidden bg-[#F8FAFC] border-r border-[#E2E8F0] transition-[width] duration-150 select-none"
         >
-            <div class="h-[52px] flex items-center justify-between px-3 border-b border-[#E2E8F0]">
-                <a href="{{ route('dashboard') }}" class="flex items-center gap-2 min-w-0">
+            <div
+                :class="sidebarOpen ? 'justify-between px-3' : 'justify-center px-0'"
+                class="h-[52px] shrink-0 flex items-center border-b border-[#E2E8F0]"
+            >
+                <a x-show="sidebarOpen" href="{{ route('dashboard') }}" class="flex items-center gap-2 min-w-0">
                     <span class="w-7 h-7 rounded-[6px] bg-[#2563EB] text-white font-bold text-[14px] flex items-center justify-center shrink-0">M</span>
-                    <span x-show="sidebarOpen" class="font-semibold text-[14px] text-[#0F172A] truncate">{{ config('moneyapp.brand_name') }}</span>
+                    <span class="font-semibold text-[14px] text-[#0F172A] truncate">{{ config('moneyapp.brand_name') }}</span>
                 </a>
                 <button
                     type="button"
                     x-on:click="sidebarOpen = !sidebarOpen"
-                    class="w-7 h-7 flex items-center justify-center rounded-[4px] text-[#64748B] hover:bg-[#E2E8F0]/60 hover:text-[#0F172A] cursor-pointer"
-                    aria-label="Thu gọn thanh bên"
+                    class="w-8 h-8 shrink-0 flex items-center justify-center rounded-[6px] text-[#64748B] hover:bg-[#E2E8F0]/60 hover:text-[#0F172A] cursor-pointer"
+                    :aria-label="sidebarOpen ? 'Thu gọn thanh bên' : 'Mở rộng thanh bên'"
+                    :title="sidebarOpen ? 'Thu gọn menu' : 'Mở rộng menu'"
                 >
                     <i data-lucide="panel-left" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <nav class="flex-1 overflow-y-auto p-2 space-y-4">
+            <nav class="flex-1 overflow-y-auto no-scrollbar p-2 space-y-4">
                 <div>
                     <p x-show="sidebarOpen" class="px-2 mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Tổng Quan</p>
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('dashboard') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
@@ -191,9 +195,9 @@
         </aside>
 
         {{-- Main Shell --}}
-        <div class="flex-1 flex flex-col min-w-0">
+        <div class="flex-1 flex flex-col min-w-0 lg:h-screen lg:overflow-hidden">
             {{-- Topbar --}}
-            <header class="h-[52px] sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-3 sm:px-5 flex items-center justify-between gap-3">
+            <header class="h-[52px] shrink-0 sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-3 sm:px-5 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="lg:hidden w-7 h-7 rounded-[6px] bg-[#2563EB] text-white font-bold text-[13px] flex items-center justify-center shrink-0">M</span>
                     <h1 class="text-[16px] sm:text-[18px] font-semibold text-[#0F172A] truncate">
@@ -221,7 +225,7 @@
             </header>
 
             {{-- Page Content --}}
-            <main class="flex-1 p-3 sm:p-5 pb-24 lg:pb-6 max-w-full">
+            <main class="flex-1 lg:overflow-y-auto no-scrollbar p-3 sm:p-5 pb-24 lg:pb-6 max-w-full">
                 @if (session('status'))
                     <div class="mb-4 px-3.5 py-2.5 text-[13px] rounded-[6px] bg-[#F0FDF4] border border-[#BBF7D0] text-[#15803D] flex items-center justify-between">
                         <span>{{ session('status') }}</span>
