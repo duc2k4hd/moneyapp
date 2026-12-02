@@ -7,6 +7,7 @@ namespace App\Http\Controllers;
 use App\Domain\Categories\Services\DefaultCategoriesService;
 use App\Domain\Transactions\Actions\CreateRefundAction;
 use App\Domain\Transactions\Actions\CreateTransactionAction;
+use App\Domain\Transactions\Actions\UpdateTransactionAction;
 use App\Domain\Transactions\Actions\VoidTransactionAction;
 use App\Enums\FinancialAccountStatus;
 use App\Enums\TransactionStatus;
@@ -125,6 +126,29 @@ class TransactionController extends Controller
         }
 
         return redirect()->route('transactions.index')->with('status', 'Đã ghi nhận giao dịch thành công.');
+    }
+
+    public function update(Request $request, Transaction $transaction, UpdateTransactionAction $action): RedirectResponse
+    {
+        Gate::authorize('update', $transaction);
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:200'],
+            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
+            'notes' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        try {
+            $action->execute($transaction, [
+                'title' => trim((string) $validated['title']),
+                'category_id' => $validated['category_id'] ?? null,
+                'notes' => $validated['notes'] ?? null,
+            ], (int) $transaction->version);
+        } catch (FinancialInvariantException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return back()->with('status', "Đã cập nhật giao dịch {$transaction->code} (Ledger đã tự động hạch toán điều chỉnh).");
     }
 
     public function void(Request $request, Transaction $transaction, VoidTransactionAction $action): RedirectResponse

@@ -55,7 +55,7 @@
                             <th class="px-3 py-2 font-medium text-right">Thao tác</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-[#E2E8F0]">
+                    <tbody x-data="{ editingId: null }" class="divide-y divide-[#E2E8F0]">
                         @forelse($transactions as $tx)
                             @php
                                 $displayType = match($tx->type) {
@@ -92,8 +92,9 @@
                                         :privacyMode="$privacyMode"
                                     />
                                 </td>
-                                <td class="px-3 py-2.5 text-right whitespace-nowrap">
+                                <td class="px-3 py-2.5 text-right whitespace-nowrap space-x-2">
                                     @if($tx->status === \App\Enums\TransactionStatus::Posted)
+                                        <button type="button" x-on:click="editingId = editingId === {{ $tx->id }} ? null : {{ $tx->id }}" class="text-[12px] text-[#2563EB] hover:underline cursor-pointer">Sửa</button>
                                         <form method="POST" action="{{ route('transactions.void', $tx) }}" class="inline">
                                             @csrf
                                             <button type="submit" class="text-[12px] text-[#DC2626] hover:underline cursor-pointer">Hủy</button>
@@ -101,6 +102,30 @@
                                     @endif
                                 </td>
                             </tr>
+                            @if($tx->status === \App\Enums\TransactionStatus::Posted)
+                                <tr x-show="editingId === {{ $tx->id }}" x-cloak class="bg-[#F8FAFC]">
+                                    <td colspan="6" class="px-3 py-3">
+                                        <form method="POST" action="{{ route('transactions.update', $tx) }}" class="grid grid-cols-1 sm:grid-cols-4 gap-2 items-center">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="text" name="title" value="{{ $tx->title }}" required placeholder="Tiêu đề giao dịch"
+                                                   class="px-2.5 py-1.5 text-xs bg-white border border-[#E2E8F0] rounded-[6px]">
+                                            <select name="category_id" class="px-2.5 py-1.5 text-xs bg-white border border-[#E2E8F0] rounded-[6px]">
+                                                <option value="">-- Danh mục --</option>
+                                                @foreach ($categories as $cat)
+                                                    <option value="{{ $cat->id }}" @selected($tx->category_id === $cat->id)>{{ $cat->name }}</option>
+                                                @endforeach
+                                            </select>
+                                            <input type="text" name="notes" value="{{ $tx->notes }}" placeholder="Ghi chú"
+                                                   class="px-2.5 py-1.5 text-xs bg-white border border-[#E2E8F0] rounded-[6px]">
+                                            <div class="flex items-center justify-end gap-2">
+                                                <button type="button" x-on:click="editingId = null" class="px-2.5 py-1.5 text-xs text-[#64748B] hover:text-[#0F172A] cursor-pointer">Đóng</button>
+                                                <button type="submit" class="px-3 py-1.5 text-xs font-medium bg-[#2563EB] text-white rounded-[6px] hover:bg-[#1D4ED8] cursor-pointer">Lưu</button>
+                                            </div>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endif
                         @empty
                             <tr>
                                 <td colspan="6" class="px-4 py-8 text-center text-[#64748B]">

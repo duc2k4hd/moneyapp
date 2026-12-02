@@ -35,3 +35,9 @@ Schedule::command('moneyapp:send-daily-expense-reminders')
     ->dailyAt('22:00')
     ->timezone($tz)
     ->withoutOverlapping();
+
+// Quét mỗi 15 phút: tự động kiểm tra lịch đồng bộ Google Sheet (1 lần/ngày theo giờ Admin cài đặt; riêng cuối tháng chạy từ 22:00)
+Schedule::command('moneyapp:sync-bank-sheets')
+    ->everyFifteenMinutes()
+    ->timezone($tz)
+    ->withoutOverlapping();

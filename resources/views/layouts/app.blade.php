@@ -185,6 +185,10 @@
                             <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
                             <span x-show="sidebarOpen" class="truncate">Quản Lý Đội Nhóm</span>
                         </a>
+                        <a href="{{ route('admin.bank-sync.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('admin.bank-sync.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
+                            <i data-lucide="refresh-cw" class="w-4 h-4 shrink-0"></i>
+                            <span x-show="sidebarOpen" class="truncate">Đồng Bộ Ngân Hàng</span>
+                        </a>
                     @endif
                     <a href="{{ route('settings.index') }}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-[13px] font-medium {{ request()->routeIs('settings.*') ? 'bg-[#2563EB]/10 text-[#2563EB]' : 'text-[#0F172A] hover:bg-[#E2E8F0]/50' }}">
                         <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>

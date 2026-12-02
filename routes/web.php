@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AdminBankSyncController;
 use App\Http\Controllers\Admin\AdminTeamReportController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Assets\AssetController;
@@ -160,6 +161,11 @@ Route::middleware(['auth', 'active.user', 'pin.unlocked', 'noindex'])->group(fun
         Route::post('/users/{member}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('users.toggle-status');
         Route::post('/users/{member}/reset-password', [AdminUserController::class, 'resetPassword'])->name('users.reset-password');
         Route::post('/users/{member}/impersonate', [AdminUserController::class, 'impersonate'])->name('users.impersonate');
+
+        Route::get('/bank-sync', [AdminBankSyncController::class, 'index'])->name('bank-sync.index');
+        Route::post('/bank-sync', [AdminBankSyncController::class, 'store'])->name('bank-sync.store');
+        Route::post('/bank-sync/{sync}/schedule', [AdminBankSyncController::class, 'updateSchedule'])->name('bank-sync.update-schedule');
+        Route::post('/bank-sync/{sync}/sync-now', [AdminBankSyncController::class, 'syncNow'])->name('bank-sync.sync-now');
     });
 
     Route::resource('accounts', FinancialAccountController::class)->except(['destroy']);
@@ -177,6 +183,7 @@ Route::middleware(['auth', 'active.user', 'pin.unlocked', 'noindex'])->group(fun
     Route::get('/transactions/quick-add', [TransactionController::class, 'quickAdd'])->name('transactions.quick-add');
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::post('/transactions', [TransactionController::class, 'store'])->name('transactions.store');
+    Route::patch('/transactions/{transaction}', [TransactionController::class, 'update'])->name('transactions.update');
     Route::post('/transactions/{transaction}/void', [TransactionController::class, 'void'])->name('transactions.void');
     Route::post('/transactions/{transaction}/refund', [TransactionController::class, 'refund'])->name('transactions.refund');
 
